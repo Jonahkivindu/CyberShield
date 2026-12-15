@@ -1,146 +1,306 @@
-# CyberShield
+# 🛡️ CyberShield — Hybrid Rule-Based & AI Cybersecurity Assessment Platform
 
-CyberShield is a full-stack cybersecurity risk-assessment and knowledge-based expert system built with **Java 21**, **Spring Boot 4.1.2**, **PostgreSQL**, and a **Hybrid AI Security Advisor** (Google Gemini Free Tier with automatic built-in offline fallback).
+![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot 4.1.2](https://img.shields.io/badge/Spring%20Boot-4.1.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Google Gemini AI](https://img.shields.io/badge/Gemini%20AI-Free%20Tier%20%2B%20Offline%20Fallback-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
+![Spring Security](https://img.shields.io/badge/Security-Session%20RBAC-1D3557?style=flat-square&logo=springsecurity&logoColor=white)
 
-It combines deterministic **forward-chaining rule evaluation** with contextual **AI-generated summaries and prioritized remediation plans** so users get both explainable rule-engine findings and plain-English guidance.
-
----
-
-## Key Features
-
-### User Features
-- **Security Assessments:** Guided risk assessments across threat categories (`PHISHING`, `URL_THREAT`, `MALWARE`, `PASSWORD_SECURITY`, and custom admin-defined categories).
-- **Forward-Chaining Rule Engine (`InferenceEngine`):** Evaluates submitted facts against active `KnowledgeRule` conditions (`AND` within a condition group, `OR` across groups), derives threats and overall risk level (`LOW`, `MEDIUM`, `HIGH`, `CRITICAL`), and matches actionable recommendations.
-- **Hybrid AI Security Advisor (`HybridAiAdvisorService`):**
-  - Uses **Google Gemini Free Tier** (`gemini-2.5-flash` via REST) when `GEMINI_API_KEY` is configured.
-  - Automatically falls back to **OfflineHeuristicAiProvider** (zero-cost, zero-API-key local advisor) if no key is provided or if the external API is unavailable/rate-limited.
-  - Displays an **Executive Summary**, **Why This Matters** risk explanation, **Prioritized Action Plan**, and **Preventive Security Tips** directly on the security report page, with an on-demand **Refresh AI Insights** action.
-- **Assessment History & Reports:** Users can review past assessments and reopen full reports at any time.
-
-### Administration Control Centre
-- **Dashboard Statistics:** Overview of total users, submitted assessments, high/critical risk assessments, and configured rules.
-- **Knowledge Base Management:** Create and manage threat categories, expert rules (conditions, conclusions, linked recommendations), and recommendation templates.
-- **Inference Testing Endpoint:** Test raw fact payloads directly against the rule engine (`POST /api/admin/inference/evaluate`).
-- **User & Assessment Monitoring:** Search/filter assessments, activate/deactivate user accounts, and inspect system `AuditLog` entries.
+A full-stack cybersecurity risk-assessment and knowledge-based expert system built with **Java 21**, **Spring Boot 4.1.2**, and **PostgreSQL**. CyberShield combines a deterministic **forward-chaining rule engine** with a **Hybrid AI Security Advisor** (Google Gemini Free Tier + built-in offline heuristic fallback) to detect cyber threats, explain risk context, and deliver prioritized remediation plans.
 
 ---
 
-## Tech Stack
+## 🚀 Features
 
-- **Backend:** Java 21, Spring Boot 4.1.2 (Spring WebMVC, Spring Data JPA, Spring Security, Validation)
-- **Database:** PostgreSQL
-- **AI Integration:** Google Gemini REST API (`RestClient`) + Pure Java `OfflineHeuristicAiProvider`
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript (`src/main/resources/static/`)
-- **Build & Testing:** Maven Wrapper (`mvnw` / `mvnw.cmd`), JUnit 5, Mockito, AssertJ
+- **Guided Threat Assessments** — Interactive risk evaluations across `PHISHING`, `URL_THREAT`, `MALWARE`, `PASSWORD_SECURITY`, and custom admin-configured categories
+- **Forward-Chaining Rule Engine (`InferenceEngine`)** — Multi-pass evaluation of submitted facts against active `KnowledgeRule` condition groups (`AND` within a group, `OR` across groups) with 10 supported operators and evidence-backed explanations
+- **Hybrid AI Security Advisor (`HybridAiAdvisorService`)** — Works alongside the rulebase using **Google Gemini Free Tier** (`gemini-2.5-flash`) when `GEMINI_API_KEY` is configured, with automatic, zero-cost fallback to `OfflineHeuristicAiProvider` if unconfigured, offline, or rate-limited
+- **AI-Enriched Security Reports** — Displays Executive Summary, Why This Matters, Prioritized Action Plan, Preventive Security Tips, provider badge (`Gemini AI` vs. `Offline AI Advisor`), and on-demand **Refresh AI Insights**
+- **Assessment History & Persistence** — Saves answers, matched rules, findings, recommendations, and AI insights in PostgreSQL (`assessments`, `assessment_answers`, `matched_rules`, `assessment_findings`)
+- **Role-Based Access Control (RBAC)** — Session-based Spring Security (`HttpSessionSecurityContextRepository`) with `BCryptPasswordEncoder` separating `USER` and `ADMIN` capabilities
+- **Admin Control Centre** — Manage users, threat categories, knowledge base rules, recommendations, monitor all assessments, inspect `AuditLog` trails, and test raw facts against the inference engine
 
 ---
 
-## Project Structure
+## 🧠 System Architecture & Evaluation Flow
 
-```text
-database/
-└── seed.sql                 # Knowledge-base seed data (roles, categories, rules, recommendations)
-src/
-├── main/
-│   ├── java/com/cybershield/
-│   │   ├── config/          # SecurityConfig, AiProperties
-│   │   ├── controller/      # Auth, User, Assessment, Admin, Inference, CRUD controllers
-│   │   ├── dto/             # Request/response records including AiAnalysisResponse
-│   │   ├── entity/          # JPA entities (Assessment, KnowledgeRule, ThreatCategory, User, etc.)
-│   │   ├── repository/      # Spring Data JPA repositories
-│   │   ├── security/        # CustomUserDetailsService
-│   │   └── service/
-│   │       ├── ai/          # GeminiAiProvider, OfflineHeuristicAiProvider, HybridAiAdvisorService
-│   │       ├── assessment/  # AssessmentService
-│   │       ├── inference/   # InferenceEngine, InferenceResult
-│   │       └── knowledge/   # KnowledgeBaseService
-│   └── resources/
-│       ├── application.properties
-│       └── static/          # login, register, dashboard, assessment, result, history, admin UI
-└── test/
-    ├── java/com/cybershield/
-    │   ├── CybershieldApplicationTests.java
-    │   └── service/ai/      # GeminiAiProviderTest, HybridAiAdvisorServiceTest
-    └── auth-tests.http
+```mermaid
+flowchart LR
+    UI["Web UI (HTML / CSS / Vanilla JS)"] --> SEC["Spring Security (Session + RBAC)"]
+    SEC --> CTRL["REST Controllers (/api/auth, /api/user, /api/admin)"]
+    CTRL --> AS["AssessmentService"]
+    AS --> IE["InferenceEngine (Forward Chaining)"]
+    AS --> AI["HybridAiAdvisorService"]
+    IE --> KB["KnowledgeBaseService"]
+    AI --> GEM["GeminiAiProvider (Free Tier REST)"]
+    AI --> OFF["OfflineHeuristicAiProvider (Built-in Fallback)"]
+    AS --> DB[("PostgreSQL (14 Tables)")]
+    KB --> DB
+```
+
+### Hybrid Assessment Sequence
+
+```mermaid
+sequenceDiagram
+    participant U as User (assessment.html)
+    participant C as AssessmentController
+    participant S as AssessmentService
+    participant E as InferenceEngine
+    participant AI as HybridAiAdvisorService
+    participant DB as PostgreSQL
+
+    U->>C: POST /api/user/assessments (categoryCode + facts)
+    C->>S: submitAssessment(email, request)
+    S->>E: evaluateForCategory(categoryId, facts)
+    E-->>S: overallRiskLevel, matchedRules, conclusions, recommendations
+    S->>AI: analyze(category, riskLevel, facts, threats, ruleExplanations)
+    alt GEMINI_API_KEY configured & reachable
+        AI-->>S: GeminiAiProvider response (JSON)
+    else Unconfigured / Timeout / Rate Limit
+        AI-->>S: OfflineHeuristicAiProvider response (Zero-cost fallback)
+    end
+    S->>DB: Persist Assessment + Answers + MatchedRules + Findings + AuditLog + AI fields
+    S-->>U: AssessmentSubmissionResponse
 ```
 
 ---
 
-## Getting Started
+## ⚙️ Rule Engine & AI Module Details
+
+### 1. Forward-Chaining Inference (`InferenceEngine`)
+- **Multi-pass chaining:** Iterates over active rules (`iteration < rules.size() + 1`), adding derived conclusions (`THREATS`, `RISK_LEVEL`, and `TYPE:VALUE` facts) into working memory so subsequent rules can match derived facts.
+- **Condition Groups:** Conditions sharing the same `condition_group` require **all** conditions to pass (`AND`); matching **any** group triggers the rule (`OR`).
+- **10 Supported Operators:** `EXISTS`, `NOT_EXISTS`, `EQUALS`, `NOT_EQUALS`, `CONTAINS`, `NOT_CONTAINS`, `GREATER_THAN`, `LESS_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL` (with `BigDecimal` numeric comparison, boolean normalization, and case-insensitive string matching).
+- **Deterministic Risk Ranking:** `LOW` < `MEDIUM` < `HIGH` < `CRITICAL` — the rule engine remains the authoritative source of `overallRiskLevel`.
+
+### 2. Hybrid AI Advisor (`com.cybershield.service.ai`)
+- **`GeminiAiProvider`:** Calls `POST {baseUrl}/models/{model}:generateContent` using Spring `RestClient` with configurable timeout (`cybershield.ai.timeout-seconds`), `x-goog-api-key` header, `temperature: 0.3`, and `responseMimeType: application/json`. Instructed never to contradict the rule engine's `overallRiskLevel`.
+- **`OfflineHeuristicAiProvider`:** Always-available Java advisor that inspects category, risk level, matched rule explanations, and positive fact flags (e.g., `unknown_sender`, `requests_password`, `uses_http`, `executable_file`, `password_length < 12`) to synthesize tailored summaries, action plans, and preventive tips.
+
+---
+
+## 📚 Default Categories & Seeded Rules (`database/seed.sql`)
+
+| Category Code | Default Facts Evaluated | Seeded Rule Codes |
+| --- | --- | --- |
+| `PHISHING` | `unknown_sender`, `requests_password`, `urgent_language`, `requests_sensitive_information`, `requests_bank_details` | `PHISH-001` *(inactive)*, `PHISH-002`, `PHISH-003` |
+| `URL_THREAT` | `uses_http`, `requests_sensitive_information` | `URL-001` |
+| `MALWARE` | `file_from_untrusted_source`, `executable_file` | `MAL-001` |
+| `PASSWORD_SECURITY` | `password_length`, `password_is_common` | `PASS-001` |
+
+*(Admin users can also add custom categories such as `SOCIAL_ENGINEERING`, rules, and recommendations dynamically from `/admin.html`.)*
+
+---
+
+## 📄 Sample Assessment API Response
+
+`GET /api/user/assessments/{id}` returns both deterministic rule-engine details and persisted AI insights:
+
+```json
+{
+  "assessmentId": 14,
+  "assessmentCode": "CSA-9F3A1B7C4E12",
+  "categoryName": "Phishing Threats",
+  "status": "COMPLETED",
+  "overallRiskLevel": "MEDIUM",
+  "findings": [
+    {
+      "findingCode": "FND-8B21C409E1AA",
+      "title": "Suspicious Message",
+      "riskLevel": "MEDIUM"
+    }
+  ],
+  "aiAnalysis": {
+    "provider": "GEMINI",
+    "model": "gemini-2.5-flash",
+    "fallbackUsed": false,
+    "executiveSummary": "Your Phishing Threats assessment indicates a MEDIUM risk...",
+    "riskExplanation": "Urgent language paired with a request for sensitive data...",
+    "prioritizedActions": [
+      "Do not reply or click links in the message.",
+      "Verify the request via an official channel."
+    ],
+    "preventiveTips": [
+      "Enable phishing-resistant MFA on key accounts."
+    ]
+  }
+}
+```
+
+---
+
+## 🏗️ Project Structure
+
+```text
+cybershield/
+├── database/
+│   └── seed.sql                             # Non-personal reference seed data (roles, categories, rules, recommendations)
+├── src/
+│   ├── main/
+│   │   ├── java/com/cybershield/
+│   │   │   ├── config/                      # SecurityConfig, AiProperties
+│   │   │   ├── controller/                  # Auth, User, Assessment, Admin, Inference & CRUD controllers
+│   │   │   ├── dto/                         # Request/response records (incl. AiAnalysisResponse)
+│   │   │   ├── entity/                      # 14 JPA entities (Assessment, KnowledgeRule, ThreatCategory, User, AuditLog, etc.)
+│   │   │   ├── repository/                  # Spring Data JPA repositories
+│   │   │   ├── security/                    # CustomUserDetailsService
+│   │   │   ├── service/
+│   │   │   │   ├── ai/                      # AiAnalysisProvider, GeminiAiProvider, OfflineHeuristicAiProvider, HybridAiAdvisorService
+│   │   │   │   ├── assessment/              # AssessmentService
+│   │   │   │   ├── inference/               # InferenceEngine, InferenceResult
+│   │   │   │   ├── knowledge/               # KnowledgeBaseService
+│   │   │   │   └── *ManagementService.java  # Admin dashboard, monitoring, audit & CRUD services
+│   │   │   └── CybershieldApplication.java  # Application entry point
+│   │   └── resources/
+│   │       ├── application.properties       # DB, JPA, server & AI configuration
+│   │       └── static/                      # login, register, dashboard, assessment, result, history, admin UI (HTML/CSS/JS)
+│   └── test/
+│       ├── java/com/cybershield/
+│       │   ├── CybershieldApplicationTests.java
+│       │   └── service/ai/                  # GeminiAiProviderTest, HybridAiAdvisorServiceTest
+│       └── auth-tests.http                  # HTTP request collection for auth & admin rule testing
+├── pom.xml                                  # Maven build & dependencies
+├── mvnw / mvnw.cmd                          # Maven Wrapper
+└── README.md
+```
+
+---
+
+## 🛠️ Tech Stack
+
+### Backend
+- **Language & Framework:** Java 21, Spring Boot 4.1.2 (Spring WebMVC, Spring Data JPA, Spring Security, Bean Validation)
+- **Database:** PostgreSQL 17 (`spring.jpa.hibernate.ddl-auto=update`)
+- **Inference Engine:** Custom forward-chaining rule evaluator (`InferenceEngine`)
+- **AI Integration:** Google Gemini Free Tier REST API (`RestClient` + `HttpClient`) + `OfflineHeuristicAiProvider` fallback
+- **Authentication & Hashing:** Session-based Spring Security + `BCryptPasswordEncoder`
+
+### Frontend
+- **UI:** HTML5, CSS3, Vanilla JavaScript (`src/main/resources/static/`)
+- **Pages:** `login.html`, `register.html`, `dashboard.html`, `assessment.html`, `result.html`, `history.html`, `admin.html`
+
+### Build & Testing
+- **Build Tool:** Maven Wrapper (`mvnw` / `mvnw.cmd`)
+- **Testing:** JUnit 5, Mockito, AssertJ, Spring Boot Test
+
+---
+
+## 🗄️ Database Schema
+
+Hibernate manages **14 tables** in PostgreSQL (`cybershield_db`):
+- **Identity & Security:** `users`, `roles`, `user_roles`, `audit_logs`
+- **Knowledge Base:** `threat_categories`, `knowledge_rules`, `rule_conditions`, `rule_conclusions`, `recommendations`, `rule_recommendations`
+- **Assessments & AI Insights:** `assessments` (including `ai_provider`, `ai_model`, `ai_fallback_used`, `ai_summary`, `ai_risk_explanation`, `ai_action_plan`, `ai_preventive_tips`, `ai_generated_at`), `assessment_answers`, `assessment_findings`, `matched_rules`
+
+---
+
+## 🚀 Quick Start
 
 ### Prerequisites
 - **Java 21+**
-- **PostgreSQL** running locally (default database: `cybershield_db` on port `5432`)
+- **PostgreSQL 13+** running locally
 - *(Optional)* A free **Google Gemini API key** from Google AI Studio
 
-### 1. Create the PostgreSQL Database
+### 1. Create the Database
 ```sql
 CREATE DATABASE cybershield_db;
 ```
 
-### 2. Configure Database & AI Settings
-Update `src/main/resources/application.properties` (or pass environment variables) with your local PostgreSQL credentials:
+### 2. Configure Environment Variables
+Set your PostgreSQL password (and optionally your free Gemini API key):
 
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/cybershield_db
-spring.datasource.username=postgres
-spring.datasource.password=<your_postgres_password>
+**Windows (PowerShell):**
+```powershell
+$env:DB_PASSWORD="your-postgres-password"
+# Optional: enable live Gemini AI (omit to use the free built-in Offline AI Advisor)
+$env:GEMINI_API_KEY="your-free-gemini-api-key"
 ```
 
-### 3. Seed the Knowledge Base (First-Time Setup)
-Start the app once so Hibernate creates the tables (`ddl-auto=update`), then run `database/seed.sql` to populate roles, threat categories, rules, and recommendations:
+**Linux / macOS:**
+```bash
+export DB_PASSWORD="your-postgres-password"
+# Optional:
+export GEMINI_API_KEY="your-free-gemini-api-key"
+```
+
+### 3. Run the Application
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+*(Linux/macOS: `./mvnw spring-boot:run`)*
+
+### 4. Seed the Knowledge Base (First-Time Setup)
+Once the app starts and Hibernate creates the tables, load `database/seed.sql` to populate roles, threat categories, expert rules, and recommendations:
 
 ```powershell
 psql -h localhost -U postgres -d cybershield_db -f database/seed.sql
 ```
 
-### 4. Run the Application
-Without an API key (uses the free built-in **Offline AI Advisor**):
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-
-With **Google Gemini Free Tier** enabled:
-```powershell
-$env:GEMINI_API_KEY="your-free-gemini-api-key"
-.\mvnw.cmd spring-boot:run
-```
-*(Linux/macOS: `export GEMINI_API_KEY="your-free-gemini-api-key" && ./mvnw spring-boot:run`)*
-
-### 5. Open the UI
-Navigate to:
-- **Login:** `http://localhost:8080/login.html`
+### 5. Open the Local UI
+- **Login (Entry Point):** `http://localhost:8080/login.html`
 - **Register:** `http://localhost:8080/register.html`
 - **User Dashboard:** `http://localhost:8080/dashboard.html`
 - **New Assessment:** `http://localhost:8080/assessment.html`
-- **Security Report:** `http://localhost:8080/result.html`
-- **History:** `http://localhost:8080/history.html`
+- **Security Report (with AI Advisor):** `http://localhost:8080/result.html`
+- **Assessment History:** `http://localhost:8080/history.html`
 - **Admin Dashboard:** `http://localhost:8080/admin.html`
 
 ---
 
-## Key API Endpoints
+## 📋 API Endpoints
 
-| Area | Endpoint | Access |
-| --- | --- | --- |
-| Auth | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout` | Public |
-| User Dashboard | `GET /api/user/dashboard` | `USER`, `ADMIN` |
-| Assessments | `POST /api/user/assessments`, `GET /api/user/assessments`, `GET /api/user/assessments/{id}` | `USER`, `ADMIN` |
-| Refresh AI Insights | `POST /api/user/assessments/{id}/ai-analysis` | `USER`, `ADMIN` |
-| Admin Dashboard | `GET /api/admin/dashboard` | `ADMIN` |
-| Rule Inference Test | `POST /api/admin/inference/evaluate` | `ADMIN` |
-| Admin Management | `/api/admin/users`, `/api/admin/categories`, `/api/admin/rules`, `/api/admin/recommendations`, `/api/admin/assessments`, `/api/admin/audit-logs` | `ADMIN` |
+### Authentication (`/api/auth` — Public)
+- `POST /api/auth/register` — Register a new user account
+- `POST /api/auth/login` — Authenticate and create a session
+- `POST /api/auth/logout` — Invalidate session and sign out
+
+### User & Assessments (`/api/user` — `USER` or `ADMIN`)
+- `GET /api/user/dashboard` — Current user summary and roles
+- `POST /api/user/assessments` — Submit an assessment (runs rule engine + AI advisor)
+- `GET /api/user/assessments` — List user's assessment history
+- `GET /api/user/assessments/{id}` — Retrieve full report, findings, recommendations, and AI analysis
+- `POST /api/user/assessments/{id}/ai-analysis` — Regenerate AI insights on demand
+
+### Administration (`/api/admin` — `ADMIN` only)
+- `GET /api/admin/dashboard` — System statistics (users, assessments, high/critical risks, rules)
+- `POST /api/admin/inference/evaluate` — Evaluate raw facts directly against the rule engine
+- `GET /api/admin/users`, `PATCH /api/admin/users/{id}/status` — Search users and activate/deactivate accounts
+- `GET|POST|PUT /api/admin/categories`, `PATCH /api/admin/categories/{id}/status` — Manage threat categories
+- `GET|POST|PUT /api/admin/rules`, `PATCH /api/admin/rules/{id}/status` — Manage knowledge base rules
+- `GET|POST|PUT /api/admin/recommendations`, `PATCH /api/admin/recommendations/{id}/status` — Manage recommendations
+- `GET /api/admin/assessments`, `GET /api/admin/assessments/summary`, `GET /api/admin/assessments/{id}` — Monitor user assessments
+- `GET /api/admin/audit-logs` — Search and filter system audit logs
 
 ---
 
-## Running Tests
+## 🔐 Environment Variables
 
-Run the AI module unit tests (no live database required):
+| Variable | Required | Default | Description |
+| --- | --- | --- | --- |
+| `DB_PASSWORD` | Yes | *(empty)* | PostgreSQL password for `spring.datasource.username=postgres` |
+| `GEMINI_API_KEY` | No | *(empty)* | Google Gemini Free Tier API key; if unset, uses the built-in offline AI advisor |
+| `GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model ID used by `GeminiAiProvider` |
+
+---
+
+## 🧪 Testing
+
+### AI Module Unit Tests (No Database Required)
 ```powershell
 .\mvnw.cmd test -Dtest="HybridAiAdvisorServiceTest,GeminiAiProviderTest"
 ```
 
-Run the full test suite (requires PostgreSQL `cybershield_db` running):
+### Full Test Suite (Requires Local PostgreSQL `cybershield_db`)
 ```powershell
 .\mvnw.cmd test
 ```
+
+---
+
+## 🤝 Contributing
+
+Contributions and improvements are welcome! Fork the repository, create a feature branch, run the test suite, and open a pull request.
+
+---
+
+**Status:** Rule-Based Inference Engine ✅ | Hybrid Gemini + Offline AI Advisor ✅ | PostgreSQL Seed Script ✅
