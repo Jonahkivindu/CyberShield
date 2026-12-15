@@ -197,12 +197,33 @@ cybershield/
 - **Authentication & Hashing:** Session-based Spring Security + `BCryptPasswordEncoder`
 
 ### Frontend
-- **UI:** HTML5, CSS3, Vanilla JavaScript (`src/main/resources/static/`)
+- **UI & Design System:** HTML5, CSS3 (`css/theme.css` + page stylesheets), Vanilla ES6+ JavaScript (`src/main/resources/static/`)
+- **Typography & Branding:** Google Fonts (`Inter`) with inline SVG CyberShield logo marks and unified light/dark surfaces
 - **Pages:** `login.html`, `register.html`, `dashboard.html`, `assessment.html`, `result.html`, `history.html`, `admin.html`
 
 ### Build & Testing
 - **Build Tool:** Maven Wrapper (`mvnw` / `mvnw.cmd`)
 - **Testing:** JUnit 5, Mockito, AssertJ, Spring Boot Test
+
+---
+
+## 🎨 Frontend Architecture & UI
+
+CyberShield serves a dependency-free multi-page frontend directly from `src/main/resources/static/`, unified by [theme.css](src/main/resources/static/css/theme.css) and authenticated via HTTP session cookies (`credentials: "include"`).
+
+| Page | Purpose | Script Module |
+| --- | --- | --- |
+| `login.html` / `register.html` | Clean enterprise split-layout sign-in & registration with password visibility toggles | `js/app.js`, `js/register.js` |
+| `dashboard.html` | User security overview, assessment counters, recent activity, and quick-launch cards | `js/dashboard.js` |
+| `assessment.html` | Dynamic category-driven threat questionnaire (`PHISHING`, `URL_THREAT`, `MALWARE`, `PASSWORD_SECURITY`) | `js/assessment.js` |
+| `result.html` | Rule-engine risk report, detected threats, recommendations, and **AI Security Advisor** panel with on-demand refresh | `js/result.js` |
+| `history.html` | Searchable/filterable assessment history table by risk level (`LOW`–`CRITICAL`) | `js/history.js` |
+| `admin.html` | Dark-mode SOC control centre for users, categories, rules, recommendations, assessments, and audit logs | `js/admin*.js` |
+
+### UI Highlights
+- **Unified Design Tokens (`css/theme.css`):** Consistent `Inter` typography, `tabular-nums` on counters/tables, accessible keyboard focus rings, and frosted-glass sticky navigation across user pages.
+- **Role-Separated Experiences:** Clean high-trust light portal for everyday security assessments paired with a high-contrast dark SOC layout for administrators.
+- **Safe DOM Rendering:** Frontend scripts populate dynamic findings, recommendations, and AI output via `textContent` / element builders rather than raw HTML interpolation.
 
 ---
 

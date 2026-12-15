@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberShield | Create Account</title>
+    <title>Create Account | CyberShield</title>
 
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/register.css">
@@ -19,7 +18,7 @@
 
 <main class="auth-layout">
 
-    <section class="auth-visual">
+    <aside class="auth-visual">
         <div class="brand">
             <span class="cs-brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -31,43 +30,24 @@
         </div>
 
         <div class="visual-content">
-            <div class="security-label">
-                <span class="status-dot"></span>
-                INTELLIGENT CYBERSECURITY
-            </div>
-
-            <h1>
-                Secure your
-                <span>digital future.</span>
-            </h1>
-
+            <h1>Create your CyberShield account.</h1>
             <p>
-                Create your CyberShield account and gain access to
-                intelligent cybersecurity assessments, threat
-                identification and security recommendations.
+                Run structured security checks, review evidence-backed threat
+                findings, and track your assessment history over time.
             </p>
 
-            <div class="visual-stats">
-                <div>
-                    <strong>24/7</strong>
-                    <small>Security awareness</small>
-                </div>
-                <div>
-                    <strong>Smart</strong>
-                    <small>Threat assessment</small>
-                </div>
-                <div>
-                    <strong>Secure</strong>
-                    <small>Account protection</small>
-                </div>
-            </div>
+            <ul class="auth-feature-list">
+                <li>Guided checks for phishing, URLs, files, and passwords</li>
+                <li>Rule-engine risk scoring paired with AI remediation advice</li>
+                <li>Saved reports and audit-ready assessment records</li>
+            </ul>
         </div>
 
         <div class="visual-footer">
-            <span>CYBERSHIELD SECURITY SYSTEM</span>
-            <span>Protect. Detect. Respond.</span>
+            <span>CyberShield Risk Assessment Platform</span>
+            <span>© 2026 CyberShield</span>
         </div>
-    </section>
+    </aside>
 
     <section class="auth-form-section">
 
@@ -84,9 +64,8 @@
         <div class="auth-card register-card">
 
             <div class="welcome-text">
-                <span class="eyebrow">JOIN CYBERSHIELD</span>
-                <h2>Create your account</h2>
-                <p>Enter your details to get started.</p>
+                <h2>Create account</h2>
+                <p>Fill in your details to get started with CyberShield.</p>
             </div>
 
             <div id="registerMessage" class="message hidden"></div>
@@ -120,12 +99,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Email address</label>
+                    <label for="email">Email</label>
                     <input
                         type="email"
                         id="email"
                         name="email"
-                        placeholder="you@example.com"
+                        placeholder="name@company.com"
                         autocomplete="email"
                         required
                     >
@@ -139,7 +118,7 @@
                             type="password"
                             id="password"
                             name="password"
-                            placeholder="Minimum 8 characters"
+                            placeholder="At least 8 characters"
                             autocomplete="new-password"
                             minlength="8"
                             required
@@ -172,24 +151,14 @@
 
                 <button type="submit" class="primary-button" id="registerButton">
                     <span id="registerButtonText">Create Account</span>
-                    <span class="button-arrow">→</span>
                 </button>
 
             </form>
-
-            <div class="auth-divider">
-                <span>SECURE REGISTRATION</span>
-            </div>
 
             <p class="register-prompt">
                 Already have an account?
                 <a href="/login.html">Sign in</a>
             </p>
-
-            <div class="security-note">
-                <span>◆</span>
-                Your password is securely encrypted before storage.
-            </div>
 
         </div>
 

@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberShield | Secure Login</title>
+    <title>Sign In | CyberShield</title>
 
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/theme.css">
@@ -17,7 +16,7 @@
 
     <main class="auth-layout">
 
-        <section class="auth-visual">
+        <aside class="auth-visual">
             <div class="brand">
                 <span class="cs-brand-mark" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -29,43 +28,24 @@
             </div>
 
             <div class="visual-content">
-                <div class="security-label">
-                    <span class="status-dot"></span>
-                    INTELLIGENT CYBERSECURITY
-                </div>
-
-                <h1>
-                    Stay ahead of
-                    <span>cyber threats.</span>
-                </h1>
-
+                <h1>Security assessments backed by clear rules.</h1>
                 <p>
-                    Identify suspicious activities, assess security risks,
-                    and protect your digital environment with deterministic
-                    rule-based evaluation and AI-assisted guidance.
+                    Evaluate phishing, suspicious links, malware indicators, and
+                    password posture in one workspace.
                 </p>
 
-                <div class="visual-stats">
-                    <div>
-                        <strong>24/7</strong>
-                        <small>Security awareness</small>
-                    </div>
-                    <div>
-                        <strong>Hybrid AI</strong>
-                        <small>Rule + Gemini advisor</small>
-                    </div>
-                    <div>
-                        <strong>Secure</strong>
-                        <small>Role-based access</small>
-                    </div>
-                </div>
+                <ul class="auth-feature-list">
+                    <li>Deterministic forward-chaining threat evaluation</li>
+                    <li>Plain-English summaries and prioritized remediation steps</li>
+                    <li>Full assessment history and role-based access control</li>
+                </ul>
             </div>
 
             <div class="visual-footer">
-                <span>CYBERSHIELD SECURITY SYSTEM</span>
-                <span>Protect. Detect. Respond.</span>
+                <span>CyberShield Risk Assessment Platform</span>
+                <span>© 2026 CyberShield</span>
             </div>
-        </section>
+        </aside>
 
         <section class="auth-form-section">
 
@@ -82,9 +62,8 @@
             <div class="auth-card">
 
                 <div class="welcome-text">
-                    <span class="eyebrow">WELCOME BACK</span>
-                    <h2>Sign in to CyberShield</h2>
-                    <p>Enter your account details to continue.</p>
+                    <h2>Sign in</h2>
+                    <p>Enter your email and password to access your workspace.</p>
                 </div>
 
                 <div id="loginMessage" class="message hidden"></div>
@@ -92,12 +71,12 @@
                 <form id="loginForm">
 
                     <div class="form-group">
-                        <label for="email">Email address</label>
+                        <label for="email">Email</label>
                         <input
                             type="email"
                             id="email"
                             name="email"
-                            placeholder="you@example.com"
+                            placeholder="name@company.com"
                             autocomplete="email"
                             required
                         >
@@ -128,24 +107,14 @@
 
                     <button type="submit" class="primary-button" id="loginButton">
                         <span id="loginButtonText">Sign In</span>
-                        <span class="button-arrow">→</span>
                     </button>
 
                 </form>
-
-                <div class="auth-divider">
-                    <span>SECURE ACCESS</span>
-                </div>
 
                 <p class="register-prompt">
                     Don't have an account?
                     <a href="/register.html">Create an account</a>
                 </p>
-
-                <div class="security-note">
-                    <span>◆</span>
-                    Your account is protected by secure authentication.
-                </div>
 
             </div>
 
