@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>New Security Assessment | CyberShield</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/assessment.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="user-portal">
+
+    <!-- USER NAVIGATION -->
+    <header class="user-navbar">
+
+        <a href="/dashboard.html" class="navbar-brand">
+            <div class="brand-icon">C</div>
+            <span>Cyber<span class="brand-highlight">Shield</span></span>
+        </a>
+
+        <nav class="user-navigation">
+            <a href="/dashboard.html" class="user-nav-link">Home</a>
+            <a href="/assessment.html" class="user-nav-link active">New Assessment</a>
+            <a href="/history.html" class="user-nav-link">My History</a>
+            <a href="#" class="user-nav-link" id="profileLink">My Profile</a>
+        </nav>
+
+        <div class="navbar-account">
+            <div class="user-avatar" id="userAvatar">U</div>
+
+            <div class="account-details">
+                <strong id="userEmail">My Account</strong>
+                <small>CyberShield User</small>
+            </div>
+
+            <!-- Step 2: logout is now a <button> as specified -->
+            <button type="button" id="logoutButton" class="signout-link">
+                Sign Out
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+    <main class="assessment-main">
+
+        <!-- PAGE HEADER -->
+        <section class="assessment-page-header">
+            <div>
+                <span class="assessment-eyebrow">CYBERSHIELD SECURITY CENTER</span>
+                <h1>New Security Assessment</h1>
+                <p>
+                    Identify potential cybersecurity threats and understand
+                    your security risks through intelligent rule-based analysis.
+                </p>
+            </div>
+
+            <a href="/dashboard.html" class="assessment-back-link">
+                ← Back to Home
+            </a>
+        </section>
+
+
+        <!-- INTRODUCTION BANNER -->
+        <section class="assessment-intro">
+            <div class="intro-icon">🛡️</div>
+
+            <div class="intro-content">
+                <span>YOUR DIGITAL SAFETY MATTERS</span>
+                <h2>Let's check your security.</h2>
+                <p>
+                    Choose a threat category, answer the assessment questions
+                    and let CyberShield analyse your responses using its
+                    cybersecurity knowledge base.
+                </p>
+            </div>
+
+            <div class="intro-decoration">◆</div>
+        </section>
+
+
+        <!-- ASSESSMENT FORM -->
+        <section class="assessment-panel">
+
+            <div class="assessment-panel-heading">
+                <div>
+                    <span class="assessment-eyebrow">ASSESSMENT FORM</span>
+                    <h2>Start your security check</h2>
+                    <p>Complete the questions below to receive your assessment.</p>
+                </div>
+
+                <div class="step-indicator">
+                    <span>01</span>
+                    <small>Assessment</small>
+                </div>
+            </div>
+
+
+            <form id="assessmentForm">
+
+                <div class="form-group category-group">
+
+                    <label for="categoryCode">Select Assessment Category</label>
+
+                    <p class="field-description">
+                        What would you like CyberShield to evaluate?
+                    </p>
+
+                    <select id="categoryCode" required>
+                        <option value="">Choose a threat category</option>
+                        <option value="PHISHING">Phishing Threats</option>
+                        <option value="URL_THREAT">Suspicious Website / URL</option>
+                        <option value="MALWARE">Malware Threats</option>
+                        <option value="PASSWORD_SECURITY">Password Security</option>
+                    </select>
+
+                </div>
+
+
+                <div class="questions-section">
+
+                    <div class="questions-heading">
+                        <h3>Assessment Questions</h3>
+                        <span class="required-label">Required where indicated</span>
+                    </div>
+
+                    <div id="questionsContainer" class="questions-container">
+                        <div class="questions-placeholder">
+                            <div class="placeholder-icon">✦</div>
+                            <strong>Ready to get started?</strong>
+                            <p>
+                                Select an assessment category above to display
+                                the relevant cybersecurity questions.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div id="assessmentMessage" class="assessment-message"></div>
+
+
+                <div class="assessment-form-footer">
+
+                    <div class="form-security-note">
+                        <span>🔒</span>
+                        Your assessment is securely associated with your account.
+                    </div>
+
+                    <button type="submit" id="submitAssessment" class="submit-btn">
+                        Analyse Security Risk <span>→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- INFORMATION NOTE -->
+        <section class="assessment-note">
+            <div class="note-icon">i</div>
+
+            <div>
+                <strong>Important assessment information</strong>
+                <p>
+                    CyberShield provides rule-based cybersecurity risk
+                    assessments. Its findings indicate potential security
+                    threats and should not be treated as definitive proof
+                    of an attack.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="assessment-footer">
+            <strong>CyberShield</strong>
+            <p>Protecting your digital world through intelligent threat assessment.</p>
+            <small>© 2026 CyberShield. All rights reserved.</small>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/assessment.js"></script>
+
+</body>
+</html>

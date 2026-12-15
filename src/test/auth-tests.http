@@ -1,0 +1,224 @@
+
+### REGISTER USER
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Kamau",
+  "email": "john@example.com",
+  "password": "CyberShield@123",
+  "confirmPassword": "CyberShield@123"
+}
+
+###
+
+### LOGIN USER
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "x@gmail.com",
+  "password": "password"
+}
+
+###
+
+### LOGOUT USER
+POST http://localhost:8080/api/auth/logout
+Content-Type: application/json
+
+
+### REGISTER ADMIN ACCOUNT
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "System",
+  "lastName": "Administrator",
+  "email": "admin@cybershield.com",
+  "password": "AdminShield@2026",
+  "confirmPassword": "AdminShield@2026"
+}
+
+
+
+
+### ADMIN LOGIN
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@cybershield.com",
+  "password": "CyberShield@2026"
+}
+
+
+
+### USER DASHBOARD
+GET http://localhost:8080/api/user/dashboard
+
+###
+
+### ADMIN DASHBOARD
+GET http://localhost:8080/api/admin/dashboard
+
+
+
+###
+
+### TEST CYBERSHIELD INFERENCE ENGINE
+POST http://localhost:8080/api/admin/inference/evaluate
+Content-Type: application/json
+
+{
+  "unknown_sender": true,
+  "requests_password": true,
+  "urgent_language": true,
+  "requests_sensitive_information": true,
+  "uses_http": true,
+  "file_from_untrusted_source": true,
+  "executable_file": true,
+  "password_length": 8,
+  "password_is_common": true
+}
+
+
+###
+
+### SUBMIT PHISHING ASSESSMENT
+POST http://localhost:8080/api/user/assessments
+Content-Type: application/json
+
+{
+  "categoryCode": "PHISHING",
+  "facts": {
+    "unknown_sender": true,
+    "requests_password": true,
+    "urgent_language": true,
+    "requests_sensitive_information": true
+  }
+}
+
+###
+
+### GET MY ASSESSMENT HISTORY
+GET http://localhost:8080/api/user/assessments
+
+###
+
+### GET DETAILS OF ASSESSMENT 1
+GET http://localhost:8080/api/user/assessments/1
+
+
+### ADMIN: GET ALL USERS
+GET http://localhost:8080/api/admin/users
+
+### ADMIN: SEARCH USERS
+GET http://localhost:8080/api/admin/users?search=john
+
+
+### ADMIN: DEACTIVATE USER
+PATCH http://localhost:8080/api/admin/users/1/status?active=false
+
+### ADMIN: REACTIVATE USER
+PATCH http://localhost:8080/api/admin/users/1/status?active=true
+
+
+
+### Get all threat categories
+GET http://localhost:8080/api/admin/categories
+
+
+### Create a threat category
+POST http://localhost:8080/api/admin/categories
+Content-Type: application/json
+
+{
+  "code": "SOCIAL_ENGINEERING",
+  "name": "Social Engineering",
+  "description": "Threats involving manipulation or deception to influence people into revealing sensitive information or performing unsafe actions."
+}
+
+### Get all threat categories
+GET http://localhost:8080/api/admin/categories
+
+
+### Update Social Engineering category
+PUT http://localhost:8080/api/admin/categories/5
+Content-Type: application/json
+
+{
+  "code": "SOCIAL_ENGINEERING",
+  "name": "Social Engineering Attacks",
+  "description": "Cybersecurity threats involving manipulation, impersonation or deception to trick people into revealing sensitive information or taking unsafe actions."
+}
+
+### Deactivate category
+PATCH http://localhost:8080/api/admin/categories/5/status?active=false
+
+
+### Reactivate category
+PATCH http://localhost:8080/api/admin/categories/5/status?active=true
+
+### Get all knowledge base rules
+GET http://localhost:8080/api/admin/rules
+
+
+### Get all recommendations
+GET http://localhost:8080/api/admin/recommendations
+
+
+### Create a recommendation
+POST http://localhost:8080/api/admin/recommendations
+Content-Type: application/json
+
+{
+    "code": "REC_ACCOUNT_001",
+    "title": "Secure your online accounts",
+    "description": "Protect online accounts against unauthorized access.",
+    "actionSteps": "1. Use strong unique passwords.\n2. Enable multi-factor authentication.\n3. Review account login activity."
+}
+
+
+
+### ==========================================
+### ADMIN: ASSESSMENT MONITORING
+### ==========================================
+
+### ADMIN: GET ALL ASSESSMENTS
+GET http://localhost:8080/api/admin/assessments
+
+###
+
+### ADMIN: GET ASSESSMENT STATISTICS
+GET http://localhost:8080/api/admin/assessments/summary
+
+###
+
+### ADMIN: FILTER HIGH-RISK ASSESSMENTS
+GET http://localhost:8080/api/admin/assessments?riskLevel=HIGH
+
+###
+
+### ADMIN: GET ASSESSMENT DETAILS
+GET http://localhost:8080/api/admin/assessments/1
+
+
+### ADMIN - ASSESSMENT SUMMARY
+GET http://localhost:8080/api/admin/assessments/summary
+
+### ADMIN: LOAD ALL ASSESSMENTS
+GET http://localhost:8080/api/admin/assessments
+
+### ADMIN: GET ALL AUDIT LOGS
+GET http://localhost:8080/api/admin/audit-logs
+
+### ADMIN: SEARCH AUDIT LOGS
+GET http://localhost:8080/api/admin/audit-logs?search=assessment
+
+### ADMIN: FILTER BY ACTION
+GET http://localhost:8080/api/admin/audit-logs?action=CREATE
+
+### ADMIN: FILTER BY ENTITY TYPE
+GET http://localhost:8080/api/admin/audit-logs?entityType=ASSESSMENT

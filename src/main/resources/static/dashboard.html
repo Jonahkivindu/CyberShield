@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | My Security Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="user-portal">
+
+    <!-- TOP NAVIGATION -->
+    <header class="user-navbar">
+
+        <a href="/dashboard.html" class="navbar-brand">
+            <div class="brand-icon">C</div>
+            <span>Cyber<span class="brand-highlight">Shield</span></span>
+        </a>
+
+        <nav class="user-navigation">
+            <a href="/dashboard.html" class="user-nav-link active">Home</a>
+            <a href="/assessment.html" class="user-nav-link">New Assessment</a>
+            <a href="/history.html" class="user-nav-link">My History</a>
+            <a href="#" class="user-nav-link" id="profileLink">My Profile</a>
+        </nav>
+
+        <div class="navbar-account">
+            <div class="user-avatar" id="userAvatar">U</div>
+
+            <div class="account-details">
+                <strong id="userEmail">Loading...</strong>
+                <small>My Account</small>
+            </div>
+
+            <a href="#" id="logoutButton" class="signout-link">Sign Out</a>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <div class="welcome-tag">
+                    <span class="status-dot"></span>
+                    YOUR PERSONAL SECURITY CENTER
+                </div>
+
+                <div class="header-date" id="currentDate"></div>
+
+                <h1>Stay ahead of <span>cyber threats.</span></h1>
+
+                <p>
+                    Welcome to CyberShield. Assess potential cybersecurity
+                    threats, understand your security risks and get
+                    recommendations to stay protected online.
+                </p>
+
+                <div class="welcome-actions">
+                    <a href="/assessment.html" class="primary-button">
+                        Start Assessment <span>→</span>
+                    </a>
+
+                    <a href="/history.html" class="secondary-button">
+                        View My History
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="welcome-visual">
+                <div class="visual-glow"></div>
+                <div class="shield-circle">
+                    <div class="shield-inner">
+                        <span>◆</span>
+                        <strong>CS</strong>
+                        <small>PROTECTED</small>
+                    </div>
+                </div>
+                <div class="floating-label label-top">SECURITY</div>
+                <div class="floating-label label-bottom">CYBERSHIELD</div>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="statistics-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">YOUR ACTIVITY</span>
+                    <h2>Security Overview</h2>
+                    <p>A summary of your cybersecurity assessment activities.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-stats">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">▦</div>
+                        <span class="stat-caption">ALL TIME</span>
+                    </div>
+                    <span class="stat-label">Total Assessments</span>
+                    <strong id="totalAssessments">0</strong>
+                    <small>Assessments performed</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">✓</div>
+                        <span class="stat-caption">SUCCESSFUL</span>
+                    </div>
+                    <span class="stat-label">Completed</span>
+                    <strong id="completedAssessments">0</strong>
+                    <small>Successfully evaluated</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">⚠</div>
+                        <span class="stat-caption">ATTENTION</span>
+                    </div>
+                    <span class="stat-label">High Risk</span>
+                    <strong id="highRiskAssessments">0</strong>
+                    <small>High and critical results</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">⌕</div>
+                        <span class="stat-caption">DETECTED</span>
+                    </div>
+                    <span class="stat-label">Threat Findings</span>
+                    <strong id="totalFindings">0</strong>
+                    <small>Potential concerns identified</small>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ASSESSMENT ACTIVITIES -->
+        <section class="dashboard-content-grid">
+
+            <div class="content-panel recent-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-eyebrow">YOUR RECORDS</span>
+                        <h2>Recent Assessments</h2>
+                        <p>Keep track of your latest security checks.</p>
+                    </div>
+
+                    <a href="/history.html" class="view-all-link">
+                        View All →
+                    </a>
+                </div>
+
+                <div id="recentAssessments" class="assessment-list">
+                    <div class="loading-state">
+                        Loading your assessments...
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ASSESSMENTS -->
+            <div class="content-panel quick-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-eyebrow">GET STARTED</span>
+                        <h2>Security Assessments</h2>
+                        <p>Select what you want to evaluate.</p>
+                    </div>
+                </div>
+
+                <a href="/assessment.html?category=PHISHING" class="quick-item">
+                    <div class="quick-icon phishing-icon">✉</div>
+                    <div class="quick-details">
+                        <strong>Phishing Assessment</strong>
+                        <small>Evaluate suspicious messages</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="/assessment.html?category=URL_THREAT" class="quick-item">
+                    <div class="quick-icon url-icon">◎</div>
+                    <div class="quick-details">
+                        <strong>URL Threat Assessment</strong>
+                        <small>Check suspicious website indicators</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="/assessment.html?category=MALWARE" class="quick-item">
+                    <div class="quick-icon malware-icon">⌘</div>
+                    <div class="quick-details">
+                        <strong>Malware Assessment</strong>
+                        <small>Evaluate suspicious file indicators</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+                <a href="/assessment.html?category=PASSWORD_SECURITY" class="quick-item">
+                    <div class="quick-icon password-icon">▣</div>
+                    <div class="quick-details">
+                        <strong>Password Assessment</strong>
+                        <small>Evaluate password security</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY TIP -->
+        <section class="security-tip">
+            <div class="tip-icon">✦</div>
+            <div>
+                <strong>Stay Cyber Aware</strong>
+                <p>
+                    Never share your passwords or sensitive information
+                    through suspicious messages or unverified websites.
+                    Regular security assessments can help you identify
+                    potential risks.
+                </p>
+            </div>
+        </section>
+
+
+        <footer class="dashboard-footer">
+            <div class="footer-brand">CyberShield</div>
+            <p>Protecting your digital world through intelligent threat assessment.</p>
+            <small>© 2026 CyberShield. All rights reserved.</small>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/dashboard.js"></script>
+
+</body>
+</html>

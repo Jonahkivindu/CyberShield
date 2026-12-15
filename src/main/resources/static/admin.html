@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CyberShield</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar">
+        <div class="admin-brand">
+            <span>🛡️</span>
+            <div>
+                <strong>CyberShield</strong>
+                <small>ADMINISTRATION</small>
+            </div>
+        </div>
+
+        <nav class="admin-nav">
+            <a href="/admin.html" class="active">▦ Dashboard</a>
+            <a href="#user-management">♙ User Management</a>
+            <a href="#categories">▤ Threat Categories</a>
+            <a href="#rules">⚙ Knowledge Base Rules</a>
+            <a href="#recommendations">✚ Recommendations</a>
+            <a href="#assessments">▣ Assessments</a>
+            <a href="#audit">◷ Audit Logs</a>
+        </nav>
+
+        <div class="admin-sidebar-bottom">
+            <a href="/dashboard.html">User Dashboard</a>
+            <button id="logoutBtn">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-header">
+            <div>
+                <p class="admin-eyebrow">SYSTEM ADMINISTRATION</p>
+                <h1>Admin Dashboard</h1>
+                <p>Monitor and manage the CyberShield knowledge-based system.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <strong id="adminEmail">Loading...</strong>
+                    <small>System Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <div id="adminMessage" class="admin-message">
+            Verifying administrator access...
+        </div>
+
+        <section id="adminContent" hidden>
+
+            <div class="admin-welcome">
+                <div>
+                    <p>CONTROL CENTRE</p>
+                    <h2>Welcome to CyberShield Administration</h2>
+                    <span>
+                        Manage cybersecurity assessments, expert rules,
+                        recommendations and system activity.
+                    </span>
+                </div>
+                <div class="welcome-shield">🛡️</div>
+            </div>
+
+            <section class="admin-stat-grid">
+                <article class="admin-stat-card">
+                    <span>Total Users</span>
+                    <strong id="totalUsers">—</strong>
+                    <small>Registered accounts</small>
+                </article>
+
+                <article class="admin-stat-card">
+                    <span>Total Assessments</span>
+                    <strong id="totalAssessments">—</strong>
+                    <small>Submitted assessments</small>
+                </article>
+
+                <article class="admin-stat-card">
+                    <span>High / Critical Risks</span>
+                    <strong id="highRiskAssessments">—</strong>
+                    <small>Assessments requiring attention</small>
+                </article>
+
+                <article class="admin-stat-card">
+                    <span>Knowledge Base Rules</span>
+                    <strong id="totalRules">—</strong>
+                    <small>Configured expert rules</small>
+                </article>
+            </section>
+
+            <section class="admin-section">
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>System Management</h2>
+                        <p>Choose an area to manage.</p>
+                    </div>
+                </div>
+
+                <div class="management-grid">
+
+                    <a href="#user-management" class="management-card">
+                        <span class="management-icon">♙</span>
+                        <h3>User Management</h3>
+                        <p>View registered users and manage account status.</p>
+                        <span class="management-link">Manage Users →</span>
+                    </a>
+
+                    <a href="#categories" class="management-card">
+                        <span class="management-icon">▤</span>
+                        <h3>Threat Categories</h3>
+                        <p>Manage the cybersecurity threat categories.</p>
+                        <span class="management-link">Manage Categories →</span>
+                    </a>
+
+                    <a href="#rules" class="management-card">
+                        <span class="management-icon">⚙</span>
+                        <h3>Knowledge Base Rules</h3>
+                        <p>Manage IF-THEN rules used by the inference engine.</p>
+                        <span class="management-link">Manage Rules →</span>
+                    </a>
+
+                    <a href="#recommendations" class="management-card">
+                        <span class="management-icon">✚</span>
+                        <h3>Recommendations</h3>
+                        <p>Manage advice linked to detected cybersecurity threats.</p>
+                        <span class="management-link">Manage Recommendations →</span>
+                    </a>
+
+                    <a href="#assessments" class="management-card">
+                        <span class="management-icon">▣</span>
+                        <h3>Assessment Monitoring</h3>
+                        <p>Review user assessments and their detected findings.</p>
+                        <span class="management-link">View Assessments →</span>
+                    </a>
+
+                    <!-- FIX A: duplicate id="audit" removed -->
+                    <a href="#audit" class="management-card">
+                        <span class="management-icon">◷</span>
+                        <h3>Audit Logs</h3>
+                        <p>Monitor important actions performed in the system.</p>
+                        <span class="management-link">View Audit Logs →</span>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- USER MANAGEMENT SECTION -->
+            <section class="admin-section user-management-section"
+                     id="user-management">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <h2>User Management</h2>
+                        <p>View registered accounts and manage access to CyberShield.</p>
+                    </div>
+
+                    <button type="button" id="refreshUsersBtn"
+                            class="user-refresh-btn">
+                        ↻ Refresh Users
+                    </button>
+                </div>
+
+                <div class="user-management-toolbar">
+                    <div class="user-search-box">
+                        <label for="userSearch">Search users</label>
+                        <input
+                            type="search"
+                            id="userSearch"
+                            placeholder="Search by name or email..."
+                        >
+                    </div>
+
+                    <div class="user-total">
+                        <span>Users found</span>
+                        <strong id="userCount">0</strong>
+                    </div>
+                </div>
+
+                <div id="userManagementMessage"
+                     class="user-management-message"
+                     hidden>
+                </div>
+
+                <div class="user-table-wrapper">
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email Address</th>
+                                <th>Role</th>
+                                <th>Account Status</th>
+                                <th>Registered</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="6" class="user-table-empty">
+                                    Loading registered users...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- THREAT CATEGORIES MANAGEMENT -->
+            <section class="admin-section category-management-section"
+                     id="categories">
+
+                <div class="admin-section-heading category-heading">
+                    <div>
+                        <h2>Threat Categories Management</h2>
+                        <p>Manage the cybersecurity threat categories used by the expert system.</p>
+                    </div>
+
+                    <button type="button" id="addCategoryBtn"
+                            class="category-primary-btn">
+                        + Add Category
+                    </button>
+                </div>
+
+                <!-- CATEGORY SEARCH AND SUMMARY -->
+                <div class="category-toolbar">
+
+                    <div class="category-search-box">
+                        <label for="categorySearch">Search categories</label>
+                        <input
+                            type="search"
+                            id="categorySearch"
+                            placeholder="Search by code or category name..."
+                        >
+                    </div>
+
+                    <div class="category-total">
+                        <span>Categories found</span>
+                        <strong id="categoryCount">0</strong>
+                    </div>
+
+                    <button type="button" id="refreshCategoriesBtn"
+                            class="category-refresh-btn">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <!-- CATEGORY FORM -->
+                <div class="category-form-container" id="categoryFormContainer" hidden>
+
+                    <div class="category-form-heading">
+                        <div>
+                            <h3 id="categoryFormTitle">Add New Category</h3>
+                            <p>Create or update a cybersecurity threat category.</p>
+                        </div>
+                    </div>
+
+                    <form id="categoryForm">
+
+                        <input type="hidden" id="categoryId">
+
+                        <div class="category-form-grid">
+
+                            <div class="category-form-group">
+                                <label for="categoryCode">Category Code</label>
+                                <input
+                                    type="text"
+                                    id="categoryCode"
+                                    placeholder="e.g. SOCIAL_ENGINEERING"
+                                    maxlength="50"
+                                    required
+                                >
+                                <small>Use uppercase letters and underscores.</small>
+                            </div>
+
+                            <div class="category-form-group">
+                                <label for="categoryName">Category Name</label>
+                                <input
+                                    type="text"
+                                    id="categoryName"
+                                    placeholder="e.g. Social Engineering"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="category-form-group category-description-group">
+                                <label for="categoryDescription">Description</label>
+                                <textarea
+                                    id="categoryDescription"
+                                    rows="4"
+                                    placeholder="Describe the cybersecurity threats covered by this category..."
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="category-form-actions">
+                            <button type="submit" id="saveCategoryBtn"
+                                    class="category-primary-btn">
+                                Save Category
+                            </button>
+
+                            <button type="button" id="cancelCategoryBtn"
+                                    class="category-cancel-btn">
+                                Cancel
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- CATEGORY FEEDBACK -->
+                <div id="categoryManagementMessage"
+                     class="category-message"
+                     hidden>
+                </div>
+
+                <!-- CATEGORY TABLE -->
+                <div class="category-table-wrapper">
+
+                    <table class="category-table">
+
+                        <thead>
+                            <tr>
+                                <th>Category Code</th>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categoriesTableBody">
+                            <tr>
+                                <td colspan="6" class="category-table-empty">
+                                    Loading threat categories...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- KNOWLEDGE BASE RULES -->
+            <section class="admin-section" id="rules">
+                <div class="section-heading">
+                    <div>
+                        <h2>Knowledge Base Rules</h2>
+                        <p>Manage cybersecurity IF-THEN expert rules.</p>
+                    </div>
+                    <button class="admin-btn primary" id="addRuleBtn">
+                        + Add New Rule
+                    </button>
+                </div>
+
+                <div id="ruleManagementMessage"></div>
+
+                <div class="rules-toolbar">
+                    <input
+                        type="text"
+                        id="ruleSearch"
+                        placeholder="Search by rule code or name..."
+                    >
+                    <button class="admin-btn secondary" id="refreshRulesBtn">
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="rules-summary">
+                    <span>Total rules: <strong id="ruleCount">0</strong></span>
+                </div>
+
+                <!-- RULE FORM -->
+                <div class="rule-form-container" id="ruleFormContainer" hidden>
+                    <div class="rule-form-header">
+                        <h3 id="ruleFormTitle">Create Knowledge Base Rule</h3>
+                        <button type="button" id="closeRuleFormBtn" class="close-rule-btn">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form id="ruleForm">
+                        <input type="hidden" id="ruleId">
+
+                        <div class="rule-form-grid">
+                            <div class="form-group">
+                                <label for="ruleCategory">Threat Category</label>
+                                <select id="ruleCategory" required>
+                                    <option value="">Select category</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ruleCode">Rule Code</label>
+                                <input id="ruleCode" maxlength="50"
+                                       placeholder="e.g. PHISH-003" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ruleName">Rule Name</label>
+                                <input id="ruleName" maxlength="150"
+                                       placeholder="Enter rule name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="rulePriority">Priority</label>
+                                <input type="number" id="rulePriority"
+                                       min="1" value="5" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ruleDescription">Description</label>
+                            <textarea id="ruleDescription" rows="3"
+                                      placeholder="Describe what this rule identifies"></textarea>
+                        </div>
+
+                        <div class="rule-builder-heading">
+                            <h3>IF — Conditions</h3>
+                            <button type="button" class="admin-btn secondary"
+                                    id="addConditionBtn">+ Add Condition</button>
+                        </div>
+
+                        <p class="rule-help">
+                            Conditions in the same group are combined using AND.
+                            Different groups are combined using OR.
+                        </p>
+
+                        <div id="conditionsContainer"></div>
+
+                        <div class="rule-builder-heading">
+                            <h3>THEN — Conclusions</h3>
+                            <button type="button" class="admin-btn secondary"
+                                    id="addConclusionBtn">+ Add Conclusion</button>
+                        </div>
+
+                        <div id="conclusionsContainer"></div>
+
+                        <div class="form-group">
+                            <label for="ruleRecommendations">Linked Recommendations</label>
+                            <select id="ruleRecommendations" multiple>
+                                <option value="1">REC_PHISH_001 - Avoid suspicious messages</option>
+                                <option value="2">REC_URL_001 - Verify website authenticity</option>
+                                <option value="3">REC_MAL_001 - Investigate suspicious files</option>
+                                <option value="4">REC_PASS_001 - Improve password security</option>
+                            </select>
+                            <small>Hold Ctrl (Windows) to select multiple recommendations.</small>
+                        </div>
+
+                        <div class="rule-form-actions">
+                            <button type="button" class="admin-btn secondary"
+                                    id="cancelRuleBtn">Cancel</button>
+                            <button type="submit" class="admin-btn primary"
+                                    id="saveRuleBtn">Save Rule</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RULE TABLE -->
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Rule Code</th>
+                                <th>Rule Name</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Conditions</th>
+                                <th>Risk Level</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rulesTableBody">
+                            <tr>
+                                <td colspan="8">Loading rules...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- RECOMMENDATIONS MANAGEMENT -->
+            <section class="admin-section" id="recommendations">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recommendations Management</h2>
+                        <p>Create and manage security recommendations linked to expert rules.</p>
+                    </div>
+
+                    <button type="button" class="primary-btn" id="addRecommendationBtn">
+                        + Add Recommendation
+                    </button>
+                </div>
+
+                <div class="management-card">
+                    <div class="management-toolbar">
+                        <input
+                            type="text"
+                            id="recommendationSearch"
+                            placeholder="Search recommendations..."
+                        >
+
+                        <button type="button" class="secondary-btn" id="refreshRecommendationsBtn">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="management-summary">
+                        <span id="recommendationCount">0 recommendations</span>
+                    </div>
+
+                    <div id="recommendationManagementMessage"></div>
+
+                    <div class="table-responsive">
+                        <table class="management-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Title</th>
+                                    <th>Description</th>
+                                    <th>Action Steps</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recommendationsTableBody">
+                                <tr>
+                                    <td colspan="6">Loading recommendations...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add/Edit Recommendation Form -->
+                <div class="management-card form-card" id="recommendationFormContainer" hidden>
+                    <div class="form-card-heading">
+                        <div>
+                            <h3 id="recommendationFormTitle">Add Recommendation</h3>
+                            <p>Provide the security advice and steps users should follow.</p>
+                        </div>
+
+                        <button type="button" class="secondary-btn" id="closeRecommendationFormBtn">
+                            Close
+                        </button>
+                    </div>
+
+                    <form id="recommendationForm">
+                        <input type="hidden" id="recommendationId">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="recommendationCode">Recommendation Code</label>
+                                <input
+                                    type="text"
+                                    id="recommendationCode"
+                                    placeholder="e.g. REC_ACCOUNT_001"
+                                    maxlength="50"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="recommendationTitle">Title</label>
+                                <input
+                                    type="text"
+                                    id="recommendationTitle"
+                                    placeholder="e.g. Secure your online accounts"
+                                    maxlength="150"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recommendationDescription">Description</label>
+                            <textarea
+                                id="recommendationDescription"
+                                rows="3"
+                                placeholder="Explain the security risk and recommended action..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recommendationActionSteps">Action Steps</label>
+                            <textarea
+                                id="recommendationActionSteps"
+                                rows="5"
+                                placeholder="Enter the steps users should follow..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="secondary-btn" id="cancelRecommendationBtn">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="primary-btn" id="saveRecommendationBtn">
+                                Save Recommendation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ASSESSMENT MONITORING -->
+            <section class="admin-section assessment-monitoring-section"
+                     id="assessments">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Assessment Monitoring</h2>
+                        <p>Monitor cybersecurity assessments submitted by registered users.</p>
+                    </div>
+
+                    <button type="button"
+                            class="primary-btn"
+                            id="refreshAssessmentsBtn">
+                        ↻ Refresh Assessments
+                    </button>
+                </div>
+
+                <!-- ASSESSMENT STATISTICS -->
+                <div class="assessment-stats-grid">
+
+                    <article class="assessment-stat-card">
+                        <span>Total Assessments</span>
+                        <strong id="monitorTotalAssessments">0</strong>
+                        <small>All submitted assessments</small>
+                    </article>
+
+                    <article class="assessment-stat-card">
+                        <span>Completed</span>
+                        <strong id="monitorCompletedAssessments">0</strong>
+                        <small>Successfully processed</small>
+                    </article>
+
+                    <article class="assessment-stat-card">
+                        <span>In Progress</span>
+                        <strong id="monitorInProgressAssessments">0</strong>
+                        <small>Currently ongoing</small>
+                    </article>
+
+                    <article class="assessment-stat-card">
+                        <span>High Risk</span>
+                        <strong id="monitorHighRiskAssessments">0</strong>
+                        <small>Require attention</small>
+                    </article>
+
+                    <article class="assessment-stat-card">
+                        <span>Critical Risk</span>
+                        <strong id="monitorCriticalRiskAssessments">0</strong>
+                        <small>Require urgent attention</small>
+                    </article>
+
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="assessment-filter-card">
+
+                    <div class="assessment-filter-heading">
+                        <div>
+                            <h3>Find Assessments</h3>
+                            <p>Search and filter submitted cybersecurity assessments.</p>
+                        </div>
+
+                        <span id="assessmentCount">0 assessments</span>
+                    </div>
+
+                    <div class="assessment-filter-grid">
+
+                        <div class="form-group">
+                            <label for="assessmentSearch">Search</label>
+                            <input
+                                type="search"
+                                id="assessmentSearch"
+                                placeholder="Assessment code, user name or email..."
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assessmentCategoryFilter">Category</label>
+                            <select id="assessmentCategoryFilter">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assessmentRiskFilter">Risk Level</label>
+                            <select id="assessmentRiskFilter">
+                                <option value="">All Risk Levels</option>
+                                <option value="LOW">Low</option>
+                                <option value="MEDIUM">Medium</option>
+                                <option value="HIGH">High</option>
+                                <option value="CRITICAL">Critical</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assessmentStatusFilter">Status</label>
+                            <select id="assessmentStatusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="COMPLETED">Completed</option>
+                                <option value="IN_PROGRESS">In Progress</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FEEDBACK MESSAGE -->
+                <div id="assessmentMonitoringMessage"
+                     class="assessment-monitoring-message"
+                     hidden>
+                </div>
+
+                <!-- ASSESSMENTS TABLE -->
+                <div class="assessment-table-card">
+
+                    <div class="assessment-table-heading">
+                        <div>
+                            <h3>Submitted Assessments</h3>
+                            <p>Review user activity and cybersecurity risk results.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="assessment-monitoring-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Assessment Code</th>
+                                    <th>User</th>
+                                    <th>Category</th>
+                                    <th>Risk Level</th>
+                                    <th>Status</th>
+                                    <th>Date Submitted</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="assessmentsTableBody">
+                                <tr>
+                                    <td colspan="7">
+                                        Loading assessments...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- ASSESSMENT DETAILS -->
+                <div class="assessment-details-card"
+                     id="assessmentDetailsContainer"
+                     hidden>
+
+                    <div class="assessment-details-heading">
+                        <div>
+                            <h3>Assessment Details</h3>
+                            <p>Detailed findings and inference engine explanations.</p>
+                        </div>
+
+                        <button type="button"
+                                class="secondary-btn"
+                                id="closeAssessmentDetailsBtn">
+                            ✕ Close Details
+                        </button>
+                    </div>
+
+                    <div id="assessmentDetailsContent">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ============================================ -->
+            <!-- FIX B: AUDIT LOGS MANAGEMENT SECTION INSERTED -->
+            <!-- ============================================ -->
+            <section class="admin-section audit-logs-section" id="audit">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>System Audit Logs</h2>
+                        <p>Track and review important activities performed across CyberShield.</p>
+                    </div>
+
+                    <button type="button" class="primary-btn" id="refreshAuditLogsBtn">
+                        ↻ Refresh Audit Logs
+                    </button>
+                </div>
+
+                <!-- AUDIT STATISTICS -->
+                <div class="audit-stats-grid">
+
+                    <article class="audit-stat-card">
+                        <span>Total Records</span>
+                        <strong id="auditTotalCount">0</strong>
+                        <small>Recorded system activities</small>
+                    </article>
+
+                    <article class="audit-stat-card">
+                        <span>CREATE Actions</span>
+                        <strong id="auditCreateCount">0</strong>
+                        <small>New records created</small>
+                    </article>
+
+                    <article class="audit-stat-card">
+                        <span>UPDATE Actions</span>
+                        <strong id="auditUpdateCount">0</strong>
+                        <small>Records modified</small>
+                    </article>
+
+                    <article class="audit-stat-card">
+                        <span>DELETE Actions</span>
+                        <strong id="auditDeleteCount">0</strong>
+                        <small>Records deleted</small>
+                    </article>
+
+                </div>
+
+                <!-- SEARCH AND FILTERS -->
+                <div class="audit-filter-card">
+
+                    <div class="audit-filter-heading">
+                        <div>
+                            <h3>Find System Activities</h3>
+                            <p>Search and filter recorded user and administrator activities.</p>
+                        </div>
+
+                        <span id="auditLogCount">0 records</span>
+                    </div>
+
+                    <div class="audit-filter-grid">
+
+                        <div class="form-group">
+                            <label for="auditSearch">Search activities</label>
+                            <input
+                                type="search"
+                                id="auditSearch"
+                                placeholder="Search user, email, action or details..."
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="auditActionFilter">Action</label>
+                            <select id="auditActionFilter">
+                                <option value="">All Actions</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="auditEntityFilter">Entity Type</label>
+                            <select id="auditEntityFilter">
+                                <option value="">All Entity Types</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FEEDBACK -->
+                <div id="auditLogMessage" class="audit-log-message" hidden></div>
+
+                <!-- AUDIT TABLE -->
+                <div class="audit-table-card">
+
+                    <div class="audit-table-heading">
+                        <div>
+                            <h3>Recorded Activities</h3>
+                            <p>Review who performed an action and when it occurred.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="audit-table">
+                            <thead>
+                                <tr>
+                                    <th>Activity ID</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Entity Type</th>
+                                    <th>Entity ID</th>
+                                    <th>Date &amp; Time</th>
+                                    <th>Details</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="auditLogsTableBody">
+                                <tr>
+                                    <td colspan="7">Loading audit logs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- AUDIT DETAILS -->
+                <div class="audit-details-card" id="auditDetailsContainer" hidden>
+
+                    <div class="audit-details-heading">
+                        <div>
+                            <h3>Activity Details</h3>
+                            <p>Complete information about the selected audit record.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="secondary-btn"
+                            id="closeAuditDetailsBtn">
+                            ✕ Close Details
+                        </button>
+                    </div>
+
+                    <div id="auditDetailsContent"></div>
+
+                </div>
+
+            </section>
+
+            <footer class="admin-footer">
+                CyberShield Knowledge-Based System · Administration Panel
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<script src="/js/admin.js"></script>
+<script src="/js/admin-users.js"></script>
+<script src="/js/admin-categories.js"></script>
+<script src="/js/admin-rules.js"></script>
+<script src="/js/admin-recommendations.js"></script>
+<script src="/js/admin-assessments.js"></script>
+<script src="/js/admin-audit.js"></script>
+
+</body>
+</html>

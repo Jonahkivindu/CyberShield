@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Create Account</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/register.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-page">
+
+<main class="auth-layout">
+
+    <section class="auth-visual">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <span>CyberShield</span>
+        </div>
+
+        <div class="visual-content">
+            <div class="security-label">
+                <span class="status-dot"></span>
+                INTELLIGENT CYBERSECURITY
+            </div>
+
+            <h1>
+                Secure your
+                <span>digital future.</span>
+            </h1>
+
+            <p>
+                Create your CyberShield account and gain access to
+                intelligent cybersecurity assessments, threat
+                identification and security recommendations.
+            </p>
+
+            <div class="visual-stats">
+                <div>
+                    <strong>24/7</strong>
+                    <small>Security awareness</small>
+                </div>
+                <div>
+                    <strong>Smart</strong>
+                    <small>Threat assessment</small>
+                </div>
+                <div>
+                    <strong>Secure</strong>
+                    <small>Account protection</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-footer">
+            <span>CYBERSHIELD SECURITY SYSTEM</span>
+            <span>Protect. Detect. Respond.</span>
+        </div>
+    </section>
+
+    <section class="auth-form-section">
+
+        <div class="mobile-brand">
+            <div class="brand-icon">C</div>
+            <span>CyberShield</span>
+        </div>
+
+        <div class="auth-card register-card">
+
+            <div class="welcome-text">
+                <span class="eyebrow">JOIN CYBERSHIELD</span>
+                <h2>Create your account</h2>
+                <p>Enter your details to get started.</p>
+            </div>
+
+            <div id="registerMessage" class="message hidden"></div>
+
+            <form id="registerForm">
+
+                <div class="register-name-row">
+                    <div class="form-group">
+                        <label for="firstName">First name</label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            placeholder="John"
+                            autocomplete="given-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last name</label>
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            placeholder="Kamau"
+                            autocomplete="family-name"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Minimum 8 characters"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button type="button" class="password-toggle" data-toggle="password">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button type="button" class="password-toggle" data-toggle="confirmPassword">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-button" id="registerButton">
+                    <span id="registerButtonText">Create Account</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </form>
+
+            <div class="auth-divider">
+                <span>SECURE REGISTRATION</span>
+            </div>
+
+            <p class="register-prompt">
+                Already have an account?
+                <a href="/login.html">Sign in</a>
+            </p>
+
+            <div class="security-note">
+                <span>◆</span>
+                Your password is securely encrypted before storage.
+            </div>
+
+        </div>
+
+        <footer class="page-footer">
+            © 2026 CyberShield. All rights reserved.
+        </footer>
+
+    </section>
+
+</main>
+
+<script src="/js/register.js"></script>
+</body>
+</html>

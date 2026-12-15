@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assessment History | CyberShield</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/history.css">
+</head>
+
+<body class="history-page">
+
+<div class="history-layout">
+
+    <!-- Navigation -->
+    <nav class="history-navbar">
+
+        <a href="/dashboard.html" class="history-brand">
+            <span class="history-brand-icon">🛡️</span>
+            <span>CyberShield</span>
+        </a>
+
+        <div class="history-nav-links">
+            <a href="/dashboard.html">Home</a>
+            <a href="/assessment.html">New Assessment</a>
+            <a href="/history.html" class="active">My History</a>
+        </div>
+
+        <button id="logoutBtn" class="history-logout">
+            Sign Out
+        </button>
+
+    </nav>
+
+    <main class="history-main">
+
+        <!-- Page heading -->
+        <header class="history-heading">
+
+            <div>
+                <p class="history-eyebrow">YOUR SECURITY RECORDS</p>
+
+                <h1>Assessment History</h1>
+
+                <p class="history-subtitle">
+                    Review your previous cybersecurity assessments
+                    and monitor your security progress.
+                </p>
+            </div>
+
+            <a href="/assessment.html" class="history-new-button">
+                <span>+</span> New Assessment
+            </a>
+
+        </header>
+
+        <!-- Summary cards -->
+        <section class="history-summary">
+
+            <div class="history-summary-card">
+                <div class="summary-icon blue-icon">📋</div>
+
+                <div>
+                    <span>Total Assessments</span>
+                    <strong id="totalAssessments">0</strong>
+                </div>
+            </div>
+
+            <div class="history-summary-card">
+                <div class="summary-icon red-icon">⚠️</div>
+
+                <div>
+                    <span>High / Critical Risk</span>
+                    <strong id="highRiskCount">0</strong>
+                </div>
+            </div>
+
+            <div class="history-summary-card">
+                <div class="summary-icon green-icon">✓</div>
+
+                <div>
+                    <span>Completed</span>
+                    <strong id="completedCount">0</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Assessment history -->
+        <section class="history-panel">
+
+            <div class="history-panel-header">
+
+                <div>
+                    <h2>Previous Assessments</h2>
+                    <p>
+                        Your submitted security assessment results.
+                    </p>
+                </div>
+
+                <div class="history-filter">
+                    <label for="riskFilter">Filter by risk</label>
+
+                    <select id="riskFilter">
+                        <option value="ALL">All Risk Levels</option>
+                        <option value="LOW">Low Risk</option>
+                        <option value="MEDIUM">Medium Risk</option>
+                        <option value="HIGH">High Risk</option>
+                        <option value="CRITICAL">Critical Risk</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div id="historyMessage" class="history-message">
+                Loading your assessment history...
+            </div>
+
+            <div class="history-table-wrapper">
+
+                <table class="history-table" id="historyTable" hidden>
+
+                    <thead>
+                        <tr>
+                            <th>Assessment Category</th>
+                            <th>Date Submitted</th>
+                            <th>Risk Level</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="history-footer">
+            <p>CyberShield &copy; 2026. Your cybersecurity matters.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/history.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Security Report | CyberShield</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/result.css">
+
+    <style>
+        /* Ensure hidden elements never appear as cards */
+        .result-page [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-page">
+
+    <!-- Navigation -->
+    <header class="user-navbar">
+
+        <a href="/dashboard.html" class="user-brand">
+            <span class="brand-icon">🛡️</span>
+            <span>CyberShield</span>
+        </a>
+
+        <nav class="user-nav-links">
+            <a href="/dashboard.html" class="user-nav-link">Home</a>
+            <a href="/assessment.html" class="user-nav-link">New Assessment</a>
+            <a href="/history.html" class="user-nav-link">My History</a>
+        </nav>
+
+        <div class="user-nav-account">
+            <button
+                type="button"
+                id="logoutButton"
+                class="user-signout">
+                Sign Out
+            </button>
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+    <main class="result-main">
+
+        <!-- Page Heading -->
+        <div class="result-heading">
+            <div>
+                <p class="result-eyebrow">
+                    CYBERSHIELD SECURITY ANALYSIS
+                </p>
+
+                <h1>Your Security Report</h1>
+            </div>
+        </div>
+
+        <!-- Loading Message: hidden by default -->
+        <div
+            id="loadingMessage"
+            class="result-message"
+            hidden>
+
+            <span class="loading-spinner"></span>
+            Loading your security report...
+
+        </div>
+
+        <!-- Error Message -->
+        <div
+            id="errorMessage"
+            class="result-error"
+            role="alert"
+            hidden>
+        </div>
+
+        <!-- Assessment Results -->
+        <div id="resultContent" hidden>
+
+            <!-- Overall Risk -->
+            <section class="result-hero">
+
+                <div class="risk-summary">
+
+                    <span class="result-label">
+                        YOUR SECURITY STATUS
+                    </span>
+
+                    <h2 id="riskLevel">--</h2>
+
+                    <p id="assessmentSummary">
+                        Your security report is ready.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- AI Security Advisor -->
+            <section class="result-section ai-advisor-section" id="aiAdvisorSection" hidden>
+
+                <div class="section-heading ai-section-heading">
+
+                    <div class="section-icon ai-icon">
+                        ✨
+                    </div>
+
+                    <div class="ai-heading-text">
+                        <div class="ai-title-row">
+                            <h2>AI Security Advisor</h2>
+                            <span id="aiProviderBadge" class="ai-badge">--</span>
+                        </div>
+
+                        <p>
+                            Contextual risk explanation and prioritized remediation
+                            generated alongside the rule-based engine.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshAiButton"
+                        class="ai-refresh-button">
+                        ↻ Refresh AI Insights
+                    </button>
+
+                </div>
+
+                <div id="aiAdvisorBody" class="ai-advisor-body">
+
+                    <div class="ai-block">
+                        <h3>Executive Summary</h3>
+                        <p id="aiExecutiveSummary"></p>
+                    </div>
+
+                    <div class="ai-block">
+                        <h3>Why This Matters</h3>
+                        <p id="aiRiskExplanation"></p>
+                    </div>
+
+                    <div class="ai-columns">
+                        <div class="ai-block">
+                            <h3>Prioritized Action Plan</h3>
+                            <ol id="aiActionsList" class="ai-list"></ol>
+                        </div>
+
+                        <div class="ai-block">
+                            <h3>Preventive Security Tips</h3>
+                            <ul id="aiTipsList" class="ai-list"></ul>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Detected Threats -->
+            <section class="result-section">
+
+                <div class="section-heading">
+
+                    <div class="section-icon threat-icon">
+                        ⚠️
+                    </div>
+
+                    <div>
+                        <h2>Detected Threats</h2>
+
+                        <p>
+                            Security concerns identified from the information
+                            you submitted.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div
+                    id="findingsContainer"
+                    class="result-list">
+                </div>
+
+            </section>
+
+            <!-- Recommendations -->
+            <section class="result-section">
+
+                <div class="section-heading">
+
+                    <div class="section-icon rules-section-icon">
+                        🛡️
+                    </div>
+
+                    <div>
+                        <h2>What You Should Do</h2>
+
+                        <p>
+                            Follow these steps to improve your cybersecurity.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div
+                    id="recommendationsContainer"
+                    class="result-list">
+                </div>
+
+            </section>
+
+            <!-- Next Steps -->
+            <section class="result-next-step">
+
+                <div>
+                    <h2>
+                        Keep your digital environment secure.
+                    </h2>
+
+                    <p>
+                        Stay alert and follow recommended security practices
+                        to reduce your exposure to cyber threats.
+                    </p>
+                </div>
+
+                <div class="result-actions">
+
+                    <a
+                        href="/assessment.html"
+                        class="result-primary-action">
+                        + New Assessment
+                    </a>
+
+                    <a
+                        href="/dashboard.html"
+                        class="result-secondary-action">
+                        Return to Dashboard
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- Disclaimer -->
+            <div class="result-disclaimer">
+
+                <span>ⓘ</span>
+
+                <p>
+                    CyberShield combines deterministic rule-based assessments with
+                    AI-assisted security guidance. Identified threats indicate potential
+                    risks and are not definitive proof of an attack.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="result-footer">
+
+        <strong>🛡️ CyberShield</strong>
+
+        <p>
+            Protecting your digital world through intelligent threat assessment.
+        </p>
+
+        <span>
+            © 2026 CyberShield. All rights reserved.
+        </span>
+
+    </footer>
+
+</div>
+
+<script src="/js/result.js"></script>
+
+</body>
+</html>
