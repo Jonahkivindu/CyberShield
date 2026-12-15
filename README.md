@@ -1,4 +1,4 @@
-# 🛡️ CyberShield — Hybrid Rule-Based & AI Cybersecurity Assessment Platform
+# 🛡️ CyberShield — Knowledge-Based System & Hybrid AI Cybersecurity Platform
 
 ![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Spring Boot 4.1.2](https://img.shields.io/badge/Spring%20Boot-4.1.2-6DB33F?style=flat-square&logo=springboot&logoColor=white)
@@ -8,7 +8,7 @@
 [![CyberShield CI](https://github.com/Jonahkivindu/CyberShield/actions/workflows/ci.yml/badge.svg)](https://github.com/Jonahkivindu/CyberShield/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/License-MIT-0EA5E9?style=flat-square)
 
-A full-stack cybersecurity risk-assessment and knowledge-based expert system built with **Java 21**, **Spring Boot 4.1.2**, and **PostgreSQL**. CyberShield combines a deterministic **forward-chaining rule engine** with a **Hybrid AI Security Advisor** (Google Gemini Free Tier + built-in offline heuristic fallback) to detect cyber threats, explain risk context, and deliver prioritized remediation plans.
+A full-stack **Knowledge-Based System (KBS)** and cybersecurity risk-assessment expert system built with **Java 21**, **Spring Boot 4.1.2**, and **PostgreSQL**. Originally designed as a deterministic **rule-based knowledge system**, CyberShield pairs its **forward-chaining inference engine** with a **Hybrid AI Security Advisor** (Google Gemini Free Tier + built-in offline heuristic fallback) to detect cyber threats, trace rule evidence, explain risk context, and deliver prioritized remediation plans.
 
 ---
 
@@ -67,15 +67,27 @@ sequenceDiagram
 
 ---
 
-## ⚙️ Rule Engine & AI Module Details
+## ⚙️ Knowledge-Based System, Rule Engine & AI Details
 
-### 1. Forward-Chaining Inference (`InferenceEngine`)
+### 1. Knowledge-Based System (KBS) Architecture
+CyberShield implements the classic components of a rule-based **Knowledge-Based System**:
+
+| KBS Component | Implementation in CyberShield |
+| --- | --- |
+| **Knowledge Base** | `KnowledgeRule`, `RuleCondition`, `RuleConclusion`, `ThreatCategory`, and `Recommendation` stored in PostgreSQL and loaded via `KnowledgeBaseService` |
+| **Working Memory** | Dynamic `facts` map seeded from user answers (`AssessmentAnswer`) and enriched during multi-pass inference with derived facts (`THREATS`, `RISK_LEVEL`, `TYPE:VALUE`) |
+| **Inference Engine** | `InferenceEngine` — deterministic forward-chaining evaluator (`evaluate` / `evaluateForCategory`) |
+| **Explanation Facility** | `MatchedRule` snapshots and human-readable `buildExplanation(...)` evidence strings citing matched rule codes, condition groups, and actual fact values |
+| **Knowledge Acquisition UI** | Admin Control Centre (`/admin.html`) backed by `CategoryManagementController`, `RuleManagementController`, `RecommendationManagementController`, and `InferenceController` |
+| **AI Companion Layer** | `HybridAiAdvisorService` (`GeminiAiProvider` + `OfflineHeuristicAiProvider`) translating rule-engine outputs into plain-English executive summaries and prioritized action plans |
+
+### 2. Forward-Chaining Inference (`InferenceEngine`)
 - **Multi-pass chaining:** Iterates over active rules (`iteration < rules.size() + 1`), adding derived conclusions (`THREATS`, `RISK_LEVEL`, and `TYPE:VALUE` facts) into working memory so subsequent rules can match derived facts.
 - **Condition Groups:** Conditions sharing the same `condition_group` require **all** conditions to pass (`AND`); matching **any** group triggers the rule (`OR`).
 - **10 Supported Operators:** `EXISTS`, `NOT_EXISTS`, `EQUALS`, `NOT_EQUALS`, `CONTAINS`, `NOT_CONTAINS`, `GREATER_THAN`, `LESS_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN_OR_EQUAL` (with `BigDecimal` numeric comparison, boolean normalization, and case-insensitive string matching).
 - **Deterministic Risk Ranking:** `LOW` < `MEDIUM` < `HIGH` < `CRITICAL` — the rule engine remains the authoritative source of `overallRiskLevel`.
 
-### 2. Hybrid AI Advisor (`com.cybershield.service.ai`)
+### 3. Hybrid AI Advisor (`com.cybershield.service.ai`)
 - **`GeminiAiProvider`:** Calls `POST {baseUrl}/models/{model}:generateContent` using Spring `RestClient` with configurable timeout (`cybershield.ai.timeout-seconds`), `x-goog-api-key` header, `temperature: 0.3`, and `responseMimeType: application/json`. Instructed never to contradict the rule engine's `overallRiskLevel`.
 - **`OfflineHeuristicAiProvider`:** Always-available Java advisor that inspects category, risk level, matched rule explanations, and positive fact flags (e.g., `unknown_sender`, `requests_password`, `uses_http`, `executable_file`, `password_length < 12`) to synthesize tailored summaries, action plans, and preventive tips.
 
