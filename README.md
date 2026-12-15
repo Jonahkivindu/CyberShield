@@ -5,6 +5,8 @@
 ![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Google Gemini AI](https://img.shields.io/badge/Gemini%20AI-Free%20Tier%20%2B%20Offline%20Fallback-4285F4?style=flat-square&logo=googlegemini&logoColor=white)
 ![Spring Security](https://img.shields.io/badge/Security-Session%20RBAC-1D3557?style=flat-square&logo=springsecurity&logoColor=white)
+[![CyberShield CI](https://github.com/Jonahkivindu/CyberShield/actions/workflows/ci.yml/badge.svg)](https://github.com/Jonahkivindu/CyberShield/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-0EA5E9?style=flat-square)
 
 A full-stack cybersecurity risk-assessment and knowledge-based expert system built with **Java 21**, **Spring Boot 4.1.2**, and **PostgreSQL**. CyberShield combines a deterministic **forward-chaining rule engine** with a **Hybrid AI Security Advisor** (Google Gemini Free Tier + built-in offline heuristic fallback) to detect cyber threats, explain risk context, and deliver prioritized remediation plans.
 
@@ -133,13 +135,16 @@ sequenceDiagram
 
 ```text
 cybershield/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                           # GitHub Actions CI (JDK 21 + PostgreSQL 17 test run)
 ├── database/
 │   └── seed.sql                             # Non-personal reference seed data (roles, categories, rules, recommendations)
 ├── src/
 │   ├── main/
 │   │   ├── java/com/cybershield/
 │   │   │   ├── config/                      # SecurityConfig, AiProperties
-│   │   │   ├── controller/                  # Auth, User, Assessment, Admin, Inference & CRUD controllers
+│   │   │   ├── controller/                  # Root, Auth, User, Assessment, Admin, Inference & CRUD controllers
 │   │   │   ├── dto/                         # Request/response records (incl. AiAnalysisResponse)
 │   │   │   ├── entity/                      # 14 JPA entities (Assessment, KnowledgeRule, ThreatCategory, User, AuditLog, etc.)
 │   │   │   ├── repository/                  # Spring Data JPA repositories
@@ -157,8 +162,12 @@ cybershield/
 │   └── test/
 │       ├── java/com/cybershield/
 │       │   ├── CybershieldApplicationTests.java
-│       │   └── service/ai/                  # GeminiAiProviderTest, HybridAiAdvisorServiceTest
+│       │   └── service/
+│       │       ├── ai/                      # GeminiAiProviderTest, HybridAiAdvisorServiceTest
+│       │       └── inference/               # InferenceEngineTest
 │       └── auth-tests.http                  # HTTP request collection for auth & admin rule testing
+├── .env.example                             # Environment variable template
+├── LICENSE                                  # MIT License
 ├── pom.xml                                  # Maven build & dependencies
 ├── mvnw / mvnw.cmd                          # Maven Wrapper
 └── README.md
@@ -237,7 +246,8 @@ psql -h localhost -U postgres -d cybershield_db -f database/seed.sql
 ```
 
 ### 5. Open the Local UI
-- **Login (Entry Point):** `http://localhost:8080/login.html`
+- **Root (auto-redirects to Login):** `http://localhost:8080/`
+- **Login:** `http://localhost:8080/login.html`
 - **Register:** `http://localhost:8080/register.html`
 - **User Dashboard:** `http://localhost:8080/dashboard.html`
 - **New Assessment:** `http://localhost:8080/assessment.html`
@@ -283,17 +293,25 @@ psql -h localhost -U postgres -d cybershield_db -f database/seed.sql
 
 ---
 
-## 🧪 Testing
+## 🧪 Testing & CI
 
-### AI Module Unit Tests (No Database Required)
+### Unit Tests (No Database Required)
 ```powershell
-.\mvnw.cmd test -Dtest="HybridAiAdvisorServiceTest,GeminiAiProviderTest"
+.\mvnw.cmd test -Dtest="InferenceEngineTest,HybridAiAdvisorServiceTest,GeminiAiProviderTest"
 ```
 
 ### Full Test Suite (Requires Local PostgreSQL `cybershield_db`)
 ```powershell
 .\mvnw.cmd test
 ```
+
+GitHub Actions automatically runs the full suite (using a PostgreSQL 17 service container) on pushes and pull requests to `main` via `.github/workflows/ci.yml`.
+
+---
+
+## 📄 License
+
+MIT License — see [LICENSE](LICENSE) for details.
 
 ---
 
@@ -303,4 +321,4 @@ Contributions and improvements are welcome! Fork the repository, create a featur
 
 ---
 
-**Status:** Rule-Based Inference Engine ✅ | Hybrid Gemini + Offline AI Advisor ✅ | PostgreSQL Seed Script ✅
+**Status:** Rule-Based Inference Engine ✅ | Hybrid Gemini + Offline AI Advisor ✅ | PostgreSQL Seed Script ✅ | CI Pipeline ✅

@@ -4,11 +4,11 @@ package com.cybershield.service;
 import com.cybershield.repository.AssessmentRepository;
 import com.cybershield.repository.KnowledgeRuleRepository;
 import com.cybershield.repository.UserRepository;
-import com.cybershield.entity.Assessment;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -35,14 +35,9 @@ public class AdminDashboardService {
         long totalAssessments = assessmentRepository.count();
         long totalRules = knowledgeRuleRepository.count();
 
-        long highRiskAssessments = assessmentRepository.findAll()
-                .stream()
-                .map(Assessment::getOverallRiskLevel)
-                .filter(risk -> risk != null)
-                .filter(risk ->
-                        "HIGH".equalsIgnoreCase(String.valueOf(risk))
-                        || "CRITICAL".equalsIgnoreCase(String.valueOf(risk)))
-                .count();
+        long highRiskAssessments = assessmentRepository.countByRiskLevels(
+                List.of("HIGH", "CRITICAL")
+        );
 
         Map<String, Object> statistics = new HashMap<>();
 
