@@ -62,8 +62,8 @@
             <div class="auth-card">
 
                 <div class="welcome-text">
-                    <h2>Sign in</h2>
-                    <p>Enter your email and password to access your workspace.</p>
+                    <h2 id="authHeading">Sign in</h2>
+                    <p id="authSubtitle">Enter your email and password to access your workspace.</p>
                 </div>
 
                 <div id="loginMessage" class="message hidden"></div>
@@ -111,7 +111,45 @@
 
                 </form>
 
-                <p class="register-prompt">
+                <form id="otpForm" class="hidden" novalidate>
+
+                    <div class="otp-context">
+                        <span>Verification code sent to</span>
+                        <strong id="otpEmailDisplay"></strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="otpCode">6-digit verification code</label>
+                        <input
+                            type="text"
+                            id="otpCode"
+                            name="otp"
+                            class="otp-input"
+                            inputmode="numeric"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            placeholder="000000"
+                            autocomplete="one-time-code"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="primary-button" id="verifyOtpButton">
+                        <span id="verifyOtpButtonText">Verify &amp; Sign In</span>
+                    </button>
+
+                    <div class="otp-actions">
+                        <button type="button" class="otp-link-button" id="resendOtpButton">
+                            Resend code
+                        </button>
+                        <button type="button" class="otp-link-button" id="backToLoginButton">
+                            Use a different account
+                        </button>
+                    </div>
+
+                </form>
+
+                <p class="register-prompt" id="registerPrompt">
                     Don't have an account?
                     <a href="/register.html">Create an account</a>
                 </p>

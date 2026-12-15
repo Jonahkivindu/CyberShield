@@ -1,6 +1,7 @@
 
 package com.cybershield.service;
 
+import com.cybershield.config.OtpProperties;
 import com.cybershield.dto.RegisterRequest;
 import com.cybershield.entity.Role;
 import com.cybershield.entity.User;
@@ -21,18 +22,24 @@ public class AuthService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final OtpService otpService;
+    private final OtpProperties otpProperties;
 
     public AuthService(
             UserRepository userRepository,
             RoleRepository roleRepository,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            OtpService otpService,
+            OtpProperties otpProperties) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
+        this.otpService = otpService;
+        this.otpProperties = otpProperties;
     }
 
     @Transactional
-    public void register(RegisterRequest request) {
+    public OtpService.OtpDispatchResult register(RegisterRequest request) {
 
         String email = request.getEmail().trim().toLowerCase(Locale.ROOT);
 
@@ -56,10 +63,15 @@ public class AuthService {
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setIsActive(true);
+        user.setEmailVerified(!otpProperties.isEnabled());
 
         user.setRoles(new HashSet<>());
         user.getRoles().add(userRole);
 
-        userRepository.save(user);
+        User saved = userRepository.save(user);
+        if (otpProperties.isEnabled()) {
+            return otpService.issueRegistrationOtp(saved);
+        }
+        return null;
     }
 }

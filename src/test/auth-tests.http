@@ -13,7 +13,7 @@ Content-Type: application/json
 
 ###
 
-### LOGIN USER
+### LOGIN USER (Step 1: issues/prompts for 6-digit OTP)
 POST http://localhost:8080/api/auth/login
 Content-Type: application/json
 
@@ -21,6 +21,22 @@ Content-Type: application/json
   "email": "x@gmail.com",
   "password": "password"
 }
+
+###
+
+### VERIFY OTP (Step 2: completes 2FA login using session cookie)
+POST http://localhost:8080/api/auth/verify-otp
+Content-Type: application/json
+
+{
+  "email": "x@gmail.com",
+  "otp": "123456"
+}
+
+###
+
+### RESEND OTP (Optional: requires active pending OTP session)
+POST http://localhost:8080/api/auth/resend-otp
 
 ###
 

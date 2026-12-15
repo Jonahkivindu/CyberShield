@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
             registerForm.reset();
 
             setTimeout(() => {
-                window.location.href = "/login.html";
+                window.location.href = "/login.html?registered=1";
             }, 1500);
 
         } catch (error) {
