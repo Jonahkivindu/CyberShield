@@ -19,7 +19,7 @@ A full-stack **Knowledge-Based System (KBS)** and cybersecurity risk-assessment 
 - **Hybrid AI Security Advisor (`HybridAiAdvisorService`)** — Works alongside the rulebase using **Google Gemini Free Tier** (`gemini-2.5-flash`) when `GEMINI_API_KEY` is configured, with automatic, zero-cost fallback to `OfflineHeuristicAiProvider` if unconfigured, offline, or rate-limited
 - **AI-Enriched Security Reports** — Displays Executive Summary, Why This Matters, Prioritized Action Plan, Preventive Security Tips, provider badge (`Gemini AI` vs. `Offline AI Advisor`), and on-demand **Refresh AI Insights**
 - **Assessment History & Persistence** — Saves answers, matched rules, findings, recommendations, and AI insights in PostgreSQL (`assessments`, `assessment_answers`, `matched_rules`, `assessment_findings`)
-- **Role-Based Access Control (RBAC) & Email OTP (2FA)** — Session-based Spring Security (`HttpSessionSecurityContextRepository`) with `BCryptPasswordEncoder`, plus two-factor 6-digit email OTP verification on registration and every sign-in (with SMTP support and automatic local console fallback)
+- **Role-Based Access Control (RBAC) & Email OTP (2FA)** — Session-based Spring Security (`HttpSessionSecurityContextRepository`) with `BCryptPasswordEncoder`, plus two-factor 6-digit email OTP verification (5-minute expiry, 5 max attempts, BCrypt-hashed storage) on registration and every sign-in with SMTP support and automatic local console fallback
 - **Admin Control Centre** — Manage users, threat categories, knowledge base rules, recommendations, monitor all assessments, inspect `AuditLog` trails, and test raw facts against the inference engine
 
 ---
@@ -155,9 +155,9 @@ cybershield/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/cybershield/
-│   │   │   ├── config/                      # SecurityConfig, AiProperties
+│   │   │   ├── config/                      # SecurityConfig, AiProperties, OtpProperties
 │   │   │   ├── controller/                  # Root, Auth, User, Assessment, Admin, Inference & CRUD controllers
-│   │   │   ├── dto/                         # Request/response records (incl. AiAnalysisResponse)
+│   │   │   ├── dto/                         # Request/response records (incl. AiAnalysisResponse, VerifyOtpRequest)
 │   │   │   ├── entity/                      # 14 JPA entities (Assessment, KnowledgeRule, ThreatCategory, User, AuditLog, etc.)
 │   │   │   ├── repository/                  # Spring Data JPA repositories
 │   │   │   ├── security/                    # CustomUserDetailsService
@@ -166,15 +166,18 @@ cybershield/
 │   │   │   │   ├── assessment/              # AssessmentService
 │   │   │   │   ├── inference/               # InferenceEngine, InferenceResult
 │   │   │   │   ├── knowledge/               # KnowledgeBaseService
+│   │   │   │   ├── OtpService.java          # 5-minute 2FA OTP generation, hashing & verification
+│   │   │   │   ├── OtpMailService.java      # SMTP email delivery with local console fallback
 │   │   │   │   └── *ManagementService.java  # Admin dashboard, monitoring, audit & CRUD services
 │   │   │   └── CybershieldApplication.java  # Application entry point
 │   │   └── resources/
-│   │       ├── application.properties       # DB, JPA, server & AI configuration
+│   │       ├── application.properties       # DB, JPA, server, AI & 5-minute OTP configuration
 │   │       └── static/                      # login, register, dashboard, assessment, result, history, admin UI (HTML/CSS/JS)
 │   └── test/
 │       ├── java/com/cybershield/
 │       │   ├── CybershieldApplicationTests.java
 │       │   └── service/
+│       │       ├── OtpServiceTest.java      # 2FA OTP lifecycle, expiry & attempt-limit tests
 │       │       ├── ai/                      # GeminiAiProviderTest, HybridAiAdvisorServiceTest
 │       │       └── inference/               # InferenceEngineTest
 │       └── auth-tests.http                  # HTTP request collection for auth & admin rule testing
@@ -293,9 +296,9 @@ psql -h localhost -U postgres -d cybershield_db -f database/seed.sql
 ## 📋 API Endpoints
 
 ### Authentication (`/api/auth` — Public)
-- `POST /api/auth/register` — Register a new user account and issue an initial 6-digit verification OTP
+- `POST /api/auth/register` — Register a new user account and issue an initial 6-digit verification OTP (5-minute expiry)
 - `POST /api/auth/login` — Verify credentials and initiate 2FA OTP challenge (`otpRequired: true`)
-- `POST /api/auth/verify-otp` — Verify the 6-digit OTP and establish an authenticated session
+- `POST /api/auth/verify-otp` — Verify the 6-digit OTP (5 max attempts) and establish an authenticated session
 - `POST /api/auth/resend-otp` — Resend a fresh 6-digit OTP (with 30s cooldown)
 - `POST /api/auth/logout` — Invalidate session and sign out
 
