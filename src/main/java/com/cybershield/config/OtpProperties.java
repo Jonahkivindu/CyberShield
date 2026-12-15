@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 public class OtpProperties {
 
     private boolean enabled = true;
-    private int expirationMinutes = 10;
+    private int expirationMinutes = 5;
     private int maxAttempts = 5;
     private int resendCooldownSeconds = 30;
     private String fromAddress = "no-reply@cybershield.local";

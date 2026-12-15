@@ -29,7 +29,7 @@ class OtpServiceTest {
     private OtpProperties defaultProps() {
         OtpProperties props = new OtpProperties();
         props.setEnabled(true);
-        props.setExpirationMinutes(10);
+        props.setExpirationMinutes(5);
         props.setMaxAttempts(5);
         props.setResendCooldownSeconds(30);
         return props;
@@ -63,6 +63,10 @@ class OtpServiceTest {
 
         assertThat(sentCode).matches("\\d{6}");
         assertThat(regResult.newlyGenerated()).isTrue();
+        assertThat(regResult.expiresAt()).isBetween(
+                LocalDateTime.now().plusMinutes(4),
+                LocalDateTime.now().plusMinutes(6)
+        );
         assertThat(user.getEmailVerified()).isFalse();
         assertThat(passwordEncoder.matches(sentCode, user.getOtpHash())).isTrue();
 
