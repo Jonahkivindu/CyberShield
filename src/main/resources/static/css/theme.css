@@ -1,0 +1,603 @@
+/* ==========================================================================
+   CYBERSHIELD UNIFIED DESIGN SYSTEM
+   Professional enterprise UI polish across Auth, User Portal, and Admin SOC
+   ========================================================================== */
+
+:root {
+    --cs-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --cs-primary: #2563eb;
+    --cs-primary-hover: #1d4ed8;
+    --cs-primary-soft: rgba(37, 99, 235, 0.1);
+    --cs-slate-950: #060c1a;
+    --cs-slate-900: #0b1426;
+    --cs-slate-800: #132038;
+    --cs-slate-700: #334155;
+    --cs-slate-600: #475569;
+    --cs-slate-500: #64748b;
+    --cs-slate-200: #e2e8f0;
+    --cs-slate-100: #f1f5f9;
+    --cs-slate-50: #f8fafc;
+    --cs-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --cs-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --cs-shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--cs-font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular numbers on counters and tables */
+.stat-card strong,
+.admin-stat-card strong,
+.history-summary-card strong,
+.visual-stats strong,
+table {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Crisp SVG brand mark */
+.cs-brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+.cs-brand-mark svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+/* Accessible focus rings */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   AUTH PAGES (login.html & register.html)
+   ========================================================================== */
+
+body.auth-page {
+    background: #060c1a;
+}
+
+body.auth-page .auth-visual {
+    background:
+        radial-gradient(circle at 82% 22%, rgba(37, 99, 235, 0.24), transparent 38%),
+        radial-gradient(circle at 18% 85%, rgba(14, 165, 233, 0.14), transparent 38%),
+        linear-gradient(155deg, #0c1b33 0%, #071021 65%, #050a14 100%);
+    border-right: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+body.auth-page .auth-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 40% 45%, black 35%, transparent 85%);
+    pointer-events: none;
+}
+
+body.auth-page .brand {
+    position: relative;
+    z-index: 1;
+}
+
+body.auth-page .security-label {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    backdrop-filter: blur(8px);
+}
+
+body.auth-page .visual-content > p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #9fb0c9;
+}
+
+body.auth-page .visual-stats {
+    gap: 28px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+body.auth-page .visual-stats small {
+    font-size: 12px;
+}
+
+body.auth-page .visual-footer {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+}
+
+body.auth-page .auth-form-section {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.08), transparent 45%),
+        #091120;
+}
+
+body.auth-page .auth-card {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 18px;
+    padding: 36px 34px;
+    box-shadow: 0 24px 50px rgba(2, 6, 23, 0.55);
+    backdrop-filter: blur(14px);
+}
+
+body.auth-page .eyebrow {
+    font-size: 11px;
+}
+
+body.auth-page .welcome-text p,
+body.auth-page .form-group label,
+body.auth-page .form-group input {
+    font-size: 14px;
+}
+
+body.auth-page .form-group input {
+    height: 48px;
+    background: rgba(15, 27, 48, 0.9);
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+body.auth-page .primary-button {
+    height: 48px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+body.auth-page .primary-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.36);
+    filter: brightness(1.05);
+}
+
+/* ==========================================================================
+   USER PORTAL SHARED SHELL (dashboard, assessment, history, result)
+   ========================================================================== */
+
+body.dashboard-body,
+body.history-page,
+body.result-page-body {
+    background: #f5f7fb;
+    color: #0f172a;
+    font-family: var(--cs-font);
+}
+
+.result-page {
+    background: #f5f7fb;
+    color: #0f172a;
+    font-family: var(--cs-font);
+}
+
+/* Unified frosted-glass top navigation */
+.user-navbar,
+.history-navbar {
+    min-height: 72px;
+    padding: 0 5%;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cs-slate-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.navbar-brand,
+.history-brand,
+.result-page .user-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #0f172a;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand-highlight {
+    color: var(--cs-primary);
+}
+
+.user-navigation,
+.history-nav-links,
+.result-page .user-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.user-nav-link,
+.history-nav-links a,
+.result-page .user-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 9px;
+    color: var(--cs-slate-600);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.user-nav-link:hover,
+.user-nav-link.active,
+.history-nav-links a:hover,
+.history-nav-links a.active,
+.result-page .user-nav-link:hover,
+.result-page .user-nav-link.active {
+    background: #eff6ff;
+    color: var(--cs-primary);
+}
+
+.navbar-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-details strong {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.account-details small {
+    font-size: 11px;
+    color: var(--cs-slate-500);
+}
+
+.signout-link,
+.history-logout,
+.result-page .user-signout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--cs-slate-200);
+    border-radius: 9px;
+    background: #ffffff;
+    color: #334155;
+    font-family: var(--cs-font);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.16s ease;
+}
+
+.signout-link:hover,
+.history-logout:hover,
+.result-page .user-signout:hover {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+/* ==========================================================================
+   USER PORTAL TYPOGRAPHY, CARDS & MICRO-INTERACTIONS
+   ========================================================================== */
+
+.dashboard-body .welcome-section {
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 82% 35%, rgba(56, 189, 248, 0.2), transparent 36%),
+        linear-gradient(125deg, #0b234d 0%, #14438e 58%, #1d4ed8 100%);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+}
+
+.dashboard-body .welcome-content p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(241, 245, 249, 0.88);
+}
+
+.dashboard-body .primary-button,
+.assessment-main .submit-btn,
+.history-new-button,
+.result-primary-action {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border: 0;
+    border-radius: 10px;
+    font-family: var(--cs-font);
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.24);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.dashboard-body .primary-button:hover,
+.assessment-main .submit-btn:hover,
+.history-new-button:hover,
+.result-primary-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.32);
+    filter: brightness(1.04);
+}
+
+.stat-card,
+.content-panel,
+.assessment-panel,
+.history-summary-card,
+.history-panel,
+.result-hero,
+.result-section,
+.result-disclaimer,
+.security-tip,
+.assessment-note {
+    border: 1px solid var(--cs-slate-200) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--cs-shadow-sm) !important;
+    background: #ffffff;
+}
+
+.stat-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--cs-shadow-md) !important;
+}
+
+.section-eyebrow,
+.assessment-eyebrow,
+.history-eyebrow,
+.result-eyebrow,
+.result-label {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.2px !important;
+    color: var(--cs-primary) !important;
+}
+
+.section-heading p,
+.panel-heading p,
+.assessment-page-header p,
+.assessment-panel-heading p,
+.intro-content p,
+.history-subtitle,
+.history-panel-header p,
+.result-section .section-heading p {
+    font-size: 13.5px !important;
+    color: var(--cs-slate-500) !important;
+    line-height: 1.65 !important;
+}
+
+.stat-card .stat-label,
+.stat-card small,
+.quick-details small,
+.assessment-meta,
+.assessment-empty p,
+.result-item p {
+    font-size: 13px !important;
+}
+
+.quick-item {
+    border: 1px solid var(--cs-slate-200) !important;
+    border-radius: 12px !important;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.quick-item:hover {
+    transform: translateY(-1px);
+    border-color: #93c5fd !important;
+    background: #f8fbff !important;
+    box-shadow: var(--cs-shadow-xs);
+}
+
+/* Assessment form inputs */
+.assessment-panel select,
+.history-filter select {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: var(--cs-font);
+    font-size: 14px;
+    background: #ffffff;
+    color: #0f172a;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.assessment-panel select:focus,
+.history-filter select:focus {
+    border-color: var(--cs-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    outline: none;
+}
+
+/* History table refinement */
+.history-table thead th {
+    background: var(--cs-slate-50);
+    color: var(--cs-slate-600);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--cs-slate-200);
+}
+
+.history-table tbody tr {
+    transition: background-color 0.14s ease;
+}
+
+.history-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Result page & AI Security Advisor enhancement */
+.result-hero {
+    border-left: 4px solid var(--cs-primary) !important;
+}
+
+.ai-advisor-section {
+    border: 1px solid #c7d9f8 !important;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%) !important;
+}
+
+.ai-block {
+    border: 1px solid var(--cs-slate-200);
+    border-radius: 12px;
+    box-shadow: var(--cs-shadow-xs);
+}
+
+.ai-block p,
+.ai-list {
+    font-size: 13.5px;
+    color: #334155;
+}
+
+/* Clean shared footers */
+.dashboard-footer,
+.assessment-footer,
+.history-footer,
+.result-footer {
+    border-top: 1px solid var(--cs-slate-200);
+    color: var(--cs-slate-500);
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   ADMIN CONTROL CENTRE SOC POLISH (admin.html)
+   ========================================================================== */
+
+body.admin-body {
+    background: #060c1a;
+    color: #f1f5f9;
+    font-family: var(--cs-font);
+}
+
+.admin-layout {
+    background:
+        radial-gradient(circle at 85% 0%, rgba(37, 99, 235, 0.12), transparent 38%),
+        #060c1a;
+}
+
+.admin-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: #0a1222;
+    border-right: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.admin-nav a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #94a3b8;
+    border-radius: 9px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    background: rgba(37, 99, 235, 0.16);
+    color: #ffffff;
+    box-shadow: inset 3px 0 0 #3b82f6;
+}
+
+.admin-header {
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.admin-welcome {
+    background:
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.16), transparent 40%),
+        linear-gradient(120deg, #102549 0%, #0b1933 100%);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    box-shadow: 0 14px 32px rgba(2, 6, 23, 0.35);
+}
+
+.admin-stat-card,
+.management-card,
+.admin-panel,
+.admin-section-card {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.25);
+}
+
+.admin-stat-card,
+.management-card {
+    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.admin-stat-card:hover,
+.management-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(59, 130, 246, 0.42);
+    background: rgba(20, 32, 58, 0.9);
+}
+
+.admin-main input,
+.admin-main select,
+.admin-main textarea {
+    font-family: var(--cs-font);
+    border-radius: 9px;
+}
+
+.admin-main table th {
+    font-size: 11.5px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+    .admin-sidebar {
+        position: static;
+        height: auto;
+    }
+
+    .user-navbar,
+    .history-navbar {
+        flex-wrap: wrap;
+        padding: 12px 4%;
+    }
+
+    .user-navigation,
+    .history-nav-links,
+    .result-page .user-nav-links {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+}
