@@ -152,6 +152,10 @@ cybershield/
 │       └── ci.yml                           # GitHub Actions CI (JDK 21 + PostgreSQL 17 test run)
 ├── database/
 │   └── seed.sql                             # Non-personal reference seed data (roles, categories, rules, recommendations)
+├── docs/
+│   ├── ARCHITECTURE.md                      # KBS, hybrid AI, 2FA OTP & database architecture
+│   ├── API.md                               # Complete REST endpoint & payload reference
+│   └── DEVELOPMENT.md                       # Local setup, SMTP/Gemini configuration & testing guide
 ├── src/
 │   ├── main/
 │   │   ├── java/com/cybershield/
@@ -349,6 +353,14 @@ psql -h localhost -U postgres -d cybershield_db -f database/seed.sql
 ```
 
 GitHub Actions automatically runs the full suite (using a PostgreSQL 17 service container) on pushes and pull requests to `main` via `.github/workflows/ci.yml`.
+
+---
+
+## 📚 Documentation
+
+- **[System Architecture](docs/ARCHITECTURE.md)** — Knowledge-Based System components, forward-chaining inference, hybrid Gemini/offline AI, 5-minute 2FA OTP flow, and 14-table schema
+- **[API Reference](docs/API.md)** — Complete REST endpoint documentation with request/response examples for auth, user assessments, and admin management
+- **[Development Guide](docs/DEVELOPMENT.md)** — Database setup, seeding, optional Gemini & SMTP environment variables, and running tests
 
 ---
 
